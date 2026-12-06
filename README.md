@@ -13,7 +13,7 @@
 
 **Голосовой ввод на русском для Android: распознавание на устройстве, без облака, аккаунта и подписки.**
 
-**Документы:** [Установка](docs/INSTALL-PERSONAL.md) · [Модель](docs/MODEL.md) · [Тулчейн](docs/TOOLCHAIN.md) · [Разбор апстрима](docs/FINDINGS.md) · [План](docs/PLAN.md) · [Изменения](CHANGELOG.md)
+**Документы:** [Установка (Android)](docs/INSTALL-PERSONAL.md) · [Windows](docs/WINDOWS.md) · [Модель](docs/MODEL.md) · [Тулчейн](docs/TOOLCHAIN.md) · [Портация на ПК](docs/PLATFORMS.md) · [План](docs/PLAN.md) · [Изменения](CHANGELOG.md)
 
 </div>
 
@@ -67,6 +67,19 @@ adb shell cmd deviceidle whitelist +ru.osmosy.vectorvoice
 
 OEM-установщик Vivo может отказать («в APK отсутствует сертификат разработчика») — это ограничение
 оболочки; ставить через `adb install`. Подробно — [docs/INSTALL-PERSONAL.md](docs/INSTALL-PERSONAL.md).
+
+## Windows-версия (в работе)
+
+Первая техническая сборка: то же распознавание и та же модель, что в APK, интерфейс — Tauri-приложение
+апстрима. Собрана кросс-компиляцией из Linux, portable-архивом.
+
+- Архив: `vector-voice-0.1.0-win-x64.zip`, 252 МБ (модель 249,4 МБ внутри).
+- Требуется Windows 10 1803+/11 x64 и WebView2 Runtime (в Windows 11 есть по умолчанию).
+- Что уже работает: модель, диктовка, трей. Что ещё нет: ребрендинг интерфейса, вырезание
+  аккаунта/подписки, установщик, подпись.
+
+Подробности и раскладка файлов — [docs/WINDOWS.md](docs/WINDOWS.md), сборка —
+`scripts/build-windows-cross.sh` (cargo-xwin + clang-cl из Android NDK).
 
 ## Требования
 

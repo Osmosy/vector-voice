@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recording-indicator"
+description = "Enables the recording_indicator command without any pre-configured scope."
+commands.allow = ["recording_indicator"]
+
+[[permission]]
+identifier = "deny-recording-indicator"
+description = "Denies the recording_indicator command without any pre-configured scope."
+commands.deny = ["recording_indicator"]

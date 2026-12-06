@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-native-reconnect"
+description = "Enables the native_reconnect command without any pre-configured scope."
+commands.allow = ["native_reconnect"]
+
+[[permission]]
+identifier = "deny-native-reconnect"
+description = "Denies the native_reconnect command without any pre-configured scope."
+commands.deny = ["native_reconnect"]
