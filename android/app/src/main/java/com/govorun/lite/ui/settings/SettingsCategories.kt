@@ -230,10 +230,6 @@ internal fun ApplicationSettings(
         )
     }
     SettingsSection("Дополнения") {
-        SettingsLinkRow(icon = PhosphorIcons.Regular.Waveform, title = "Vector Voice",
-            summary = "Голосовые заметки с расшифровкой",
-            onClick = { onEvent(SettingsEvent.OpenProducts) })
-        SettingsDivider()
         SettingsLinkRow(
             icon = PhosphorIcons.Regular.AppWindow,
             title = "API для приложений",
@@ -243,12 +239,12 @@ internal fun ApplicationSettings(
     }
     val networkRow = remember { BringIntoViewRequester() }
     LaunchedEffect(openNetwork) {
-        if (openNetwork) {
+        if (openNetwork && !com.govorun.lite.ui.offlineBuild) {
             withFrameNanos { }
             networkRow.bringIntoView()
         }
     }
-    Box(Modifier.bringIntoViewRequester(networkRow)) {
+    if (!com.govorun.lite.ui.offlineBuild) Box(Modifier.bringIntoViewRequester(networkRow)) {
         SettingsSection("Сеть") {
             SettingsSwitchRow(
                 icon = PhosphorIcons.Regular.Globe,

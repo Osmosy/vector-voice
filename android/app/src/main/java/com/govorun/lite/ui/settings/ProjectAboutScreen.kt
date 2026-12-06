@@ -50,17 +50,11 @@ internal fun ProjectAboutScreen(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(ProductTokens.Spacing.Sm)) {
                 KeyboardAboutVersionRow(version)
-                Text("Голосовой ввод для Android, macOS и Windows.",
+                Text("Голосовой ввод для Android. Работает офлайн.",
                     Modifier.padding(horizontal = ProductTokens.Settings.RowInset),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             SettingsSection("Ссылки") {
-                SettingsLinkRow(PhosphorIcons.Regular.Laptop, "Версии для компьютера",
-                    onClick = { onEvent(SettingsEvent.OpenDesktopVersions) })
-                ProductDivider()
-                SettingsLinkRow(PhosphorIcons.Regular.Star, "Оставить отзыв в RuStore",
-                    onClick = { onEvent(SettingsEvent.OpenReview) })
-                ProductDivider()
                 SettingsLinkRow(
                     PhosphorIcons.Regular.GithubLogo,
                     stringResource(R.string.about_action_github_title),
@@ -74,13 +68,7 @@ internal fun ProjectAboutScreen(
                     stringResource(R.string.about_action_licenses_sub),
                     onClick = { onEvent(SettingsEvent.OpenLicenses) },
                 )
-                ProductDivider()
-                SettingsLinkRow(
-                    PhosphorIcons.Regular.ShieldCheck,
-                    stringResource(R.string.about_action_privacy_title),
-                    stringResource(R.string.about_action_privacy_sub),
-                    onClick = { onEvent(SettingsEvent.OpenPrivacy) },
-                )
+
             }
             SettingsSection("Автор и благодарности") {
                 SettingsInfoRow(

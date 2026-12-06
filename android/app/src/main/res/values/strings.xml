@@ -251,9 +251,9 @@
 
     <!-- About: GitHub action row -->
     <string name="about_action_github_title">Исходный код на GitHub</string>
-    <string name="about_action_github_sub">github.com/amidexe/govorun-lite</string>
+    <string name="about_action_github_sub">github.com/Osmosy/vector-voice</string>
     <string name="desktop_versions_url" translatable="false">https://govorun.club/#downloads</string>
-    <string name="about_github_url">https://github.com/amidexe/govorun-lite</string>
+    <string name="about_github_url">https://github.com/Osmosy/vector-voice</string>
 
     <!-- About: licenses action row -->
     <string name="about_action_licenses_title">Лицензии</string>

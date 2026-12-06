@@ -43,6 +43,7 @@ import com.govorun.lite.stylization.InlineStylizationConsentCard
 import com.govorun.lite.stylization.hasInlineStylizationConsent
 import com.govorun.lite.stylization.titleRes
 import com.govorun.lite.ui.SubscriptionPaymentAlert
+import com.govorun.lite.ui.offlineBuild
 import com.govorun.lite.ui.settings.SettingsPage
 import com.govorun.lite.util.DictationSurface
 import com.govorun.lite.model.stylization.TextStyle
@@ -85,7 +86,7 @@ internal fun SettingsHome(
     }
     val context = LocalContext.current
     val deviceHistory = state.statistics.deviceWordHistory ?: state.statistics.wordHistory
-    val eligibleForReview = deviceHistory.takeLast(7).count { it > 0L } >= 3
+    val eligibleForReview = !offlineBuild && deviceHistory.takeLast(7).count { it > 0L } >= 3
     var invite by rememberSaveable(eligibleForReview) {
         mutableStateOf(eligibleForReview && !HomePreferences.reviewInviteSeen(context))
     }
@@ -109,7 +110,7 @@ internal fun SettingsHome(
     BackHandler(enabled = onReturnToEditor != null) { onReturnToEditor?.invoke() }
     ProductScaffold(title = "Vector Voice", onBack = onReturnToEditor, trailingAction = {
         TodayInputMetric(state.statistics) { statisticsOpen = true }
-        HomeAccountAction(state.account) { onEvent(HomeEvent.OpenAccount) }
+        if (!offlineBuild) HomeAccountAction(state.account) { onEvent(HomeEvent.OpenAccount) }
     }) { insets ->
         LazyColumn(Modifier.fillMaxSize().padding(insets), state = listState, contentPadding = productScreenPadding(),
             verticalArrangement = Arrangement.spacedBy(ProductTokens.Spacing.Md)) {
@@ -149,7 +150,7 @@ internal fun SettingsHome(
                     HomeAnnouncementCard(announcement, onOpen = { url -> onEvent(HomeEvent.OpenLink(url)) },
                         onClose = { closedNews = true; closeAnnouncement(announcement.id) })
                 }
-                state.echoNoticeAvailable -> item("echo") {
+                !offlineBuild && state.echoNoticeAvailable -> item("echo") {
                     HomeNoticeCard(
                         title = stringResource(R.string.echo_product_title),
                         text = "Запишите идею или встречу. Коснитесь слова в расшифровке, чтобы послушать запись с этого места.",
@@ -159,7 +160,7 @@ internal fun SettingsHome(
                         onClose = { closedNews = true; onEvent(HomeEvent.DismissEchoNotice) },
                     )
                 }
-                state.desktopNoticeAvailable -> item("desktop") {
+                !offlineBuild && state.desktopNoticeAvailable -> item("desktop") {
                     HomeNoticeCard(
                         title = "Vector Voice на компьютере",
                         text = "На macOS и Windows тоже можно диктовать письма, сообщения и заметки.",

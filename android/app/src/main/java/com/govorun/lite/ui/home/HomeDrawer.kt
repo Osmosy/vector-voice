@@ -52,6 +52,7 @@ import com.adamglin.phosphoricons.regular.SquaresFour
 import com.adamglin.phosphoricons.regular.Star
 import com.adamglin.phosphoricons.regular.UserCircle
 import com.govorun.lite.network.NetworkPolicy
+import com.govorun.lite.ui.offlineBuild
 import kotlinx.coroutines.launch
 
 @Composable
@@ -92,17 +93,19 @@ internal fun HomeDrawerLayout(
                 Column(Modifier.fillMaxHeight()) {
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                         DrawerHeader()
-                        if (showAccount) {
+                        if (showAccount && !offlineBuild) {
                             DrawerItem(
                                 PhosphorIcons.Regular.UserCircle,
                                 if (account.signedIn) account.displayName else "Войти",
                             ) { navigate(HomeEvent.OpenAccount) }
                         }
-                        DrawerItem(PhosphorIcons.Regular.Star, "Оставить отзыв") { navigate(HomeEvent.OpenReview) }
-                        DrawerItem(
-                            PhosphorIcons.Regular.SquaresFour, "Наши продукты", notice = productsNotice,
-                            trailing = { if (productsNotice != null) Badge(containerColor = MaterialTheme.colorScheme.primary) },
-                        ) { navigate(HomeEvent.OpenProducts) }
+                        if (!offlineBuild) {
+                            DrawerItem(PhosphorIcons.Regular.Star, "Оставить отзыв") { navigate(HomeEvent.OpenReview) }
+                            DrawerItem(
+                                PhosphorIcons.Regular.SquaresFour, "Наши продукты", notice = productsNotice,
+                                trailing = { if (productsNotice != null) Badge(containerColor = MaterialTheme.colorScheme.primary) },
+                            ) { navigate(HomeEvent.OpenProducts) }
+                        }
                     }
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
