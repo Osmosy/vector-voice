@@ -24,6 +24,7 @@ import com.adamglin.phosphoricons.regular.Keyboard
 import com.adamglin.phosphoricons.regular.Microphone
 import com.adamglin.phosphoricons.regular.Ghost
 import com.adamglin.phosphoricons.regular.Sparkle
+import com.govorun.lite.BuildConfig
 import com.govorun.lite.model.settings.SettingsChange
 import com.govorun.lite.util.DictationSurface
 import com.product.ui.FeedCard
@@ -153,14 +154,17 @@ private fun SettingsIndex(selfHosted: Boolean, onSelect: (SettingsPage) -> Unit,
                 onClick = { onEvent(SettingsEvent.OpenKeyboardSettings) },
             )
         )
-        add(
-            SettingsDestination(
-                icon = if (selfHosted) PhosphorIcons.Regular.Ghost else PhosphorIcons.Regular.Sparkle,
-                title = SettingsPage.IMPROVEMENT.title,
-                summary = "Стили, правила приложений и свой сервер",
-                onClick = { onEvent(SettingsEvent.OpenStylization) },
+        // Офлайн-сборка: облачного улучшения текста нет, пункт не показываем.
+        if (selfHosted || BuildConfig.ACCOUNT_API_URL.isNotBlank()) {
+            add(
+                SettingsDestination(
+                    icon = if (selfHosted) PhosphorIcons.Regular.Ghost else PhosphorIcons.Regular.Sparkle,
+                    title = SettingsPage.IMPROVEMENT.title,
+                    summary = "Стили, правила приложений и свой сервер",
+                    onClick = { onEvent(SettingsEvent.OpenStylization) },
+                )
             )
-        )
+        }
         add(
             SettingsDestination(
                 icon = PhosphorIcons.Regular.GearSix,
