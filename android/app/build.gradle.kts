@@ -72,8 +72,8 @@ android {
         applicationId = "ru.osmosy.vectorvoice"
         minSdk = 31
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.1.4"
+        versionCode = 6
+        versionName = "0.1.5"
         buildConfigField("String", "BUILD_ID", "\"$buildId\"")
         buildConfigField("String", "ACCOUNT_API_URL", "\"$accountApiUrl\"")
         buildConfigField("String", "NOTIFICATIONS_API_URL", "\"$notificationsApiUrl\"")

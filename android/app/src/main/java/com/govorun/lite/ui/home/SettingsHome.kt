@@ -207,35 +207,42 @@ internal fun SettingsHome(
 private fun HomeSettingsSections(state: HomeUiState, onEvent: (HomeEvent) -> Unit) {
     val openImprovement = { onEvent(HomeEvent.OpenSection(SettingsPage.IMPROVEMENT)) }
     val needsChoice = SetupIssue.CHOOSE_SURFACE in state.issues
-    SettingsCells(if (needsChoice) 3 else 4) { index ->
-        when (if (needsChoice && index == 2) 3 else index) {
-            0 -> {
-                val style = state.ownServer ?: state.stylization
-                val name = when {
-                    style.selfHosted -> style.selfHostedStyleTitle
-                    else -> style.customStyles.firstOrNull { style.selectedStyle == TextStyle.CUSTOM &&
-                        it.id == style.activeCustomStyleId }?.name ?: stringResource(style.selectedStyle.titleRes)
-                }
-                val icon = if (style.selfHosted) PhosphorIcons.Regular.Ghost
-                    else ImageVector.vectorResource(com.product.ui.R.drawable.ic_keyboard_text_official)
-                val summary = when {
-                    style.enabled -> "Автоматически · $name"
-                    style.selfHosted || style.accessActive -> "Вручную"
-                    !style.signedIn -> "Требуется вход"
-                    else -> "Получить доступ"
-                }
-                SettingsLinkRow(icon, SettingsPage.IMPROVEMENT.title, summary = summary, onClick = openImprovement)
-            }
-            1 -> SettingsLinkRow(PhosphorIcons.Regular.Microphone, "Диктовка",
+    // Офлайн-сборка: облачного улучшения текста нет, вход в аккаунт не нужен.
+    val improvementRow: @Composable () -> Unit = {
+        val style = state.ownServer ?: state.stylization
+        val name = when {
+            style.selfHosted -> style.selfHostedStyleTitle
+            else -> style.customStyles.firstOrNull { style.selectedStyle == TextStyle.CUSTOM &&
+                it.id == style.activeCustomStyleId }?.name ?: stringResource(style.selectedStyle.titleRes)
+        }
+        val icon = if (style.selfHosted) PhosphorIcons.Regular.Ghost
+            else ImageVector.vectorResource(com.product.ui.R.drawable.ic_keyboard_text_official)
+        val summary = when {
+            style.enabled -> "Автоматически · $name"
+            style.selfHosted || style.accessActive -> "Вручную"
+            !style.signedIn -> "Требуется вход"
+            else -> "Получить доступ"
+        }
+        SettingsLinkRow(icon, SettingsPage.IMPROVEMENT.title, summary = summary, onClick = openImprovement)
+    }
+    val cells: List<@Composable () -> Unit> = buildList {
+        if (!offlineBuild) add(improvementRow)
+        add {
+            SettingsLinkRow(PhosphorIcons.Regular.Microphone, "Диктовка",
                 summary = if (state.volumeKeyUnavailable) "Удержание кнопки громкости недоступно" else null,
                 onClick = { onEvent(HomeEvent.OpenSection(SettingsPage.DICTATION)) })
-            2 -> if (state.dictationSurface == DictationSurface.KEYBOARD) {
+        }
+        if (!needsChoice) add {
+            if (state.dictationSurface == DictationSurface.KEYBOARD) {
                 SettingsLinkRow(PhosphorIcons.Regular.Keyboard, "Клавиатура", onClick = { onEvent(HomeEvent.OpenKeyboard) })
             } else SettingsLinkRow(ImageVector.vectorResource(R.drawable.ic_bird_24), "Кнопка Vector", onClick = { onEvent(HomeEvent.OpenBird) })
-            3 -> SettingsLinkRow(PhosphorIcons.Regular.GearSix, "Приложение",
+        }
+        add {
+            SettingsLinkRow(PhosphorIcons.Regular.GearSix, "Приложение",
                 onClick = { onEvent(HomeEvent.OpenSection(SettingsPage.APPLICATION)) })
         }
     }
+    SettingsCells(cells.size) { index -> cells[index]() }
 }
 
 @Composable

@@ -107,6 +107,11 @@ class SettingsActivity : ComponentActivity() {
     }
 
     private fun handleEvent(event: SettingsEvent) {
+        // Офлайн-сборка: аккаунта, подписки и облачного улучшения текста нет.
+        if (offlineBuild && (event == SettingsEvent.OpenStylization ||
+                event == SettingsEvent.OpenAccount || event == SettingsEvent.OpenSubscription)) {
+            return
+        }
         when (event) {
             SettingsEvent.Back -> finish()
             is SettingsEvent.Change -> {

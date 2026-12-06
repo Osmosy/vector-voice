@@ -249,7 +249,7 @@ class MainActivity : ComponentActivity() {
                 showJustFinished = false
                 val next = withContext(Dispatchers.IO) { snapshotReader.read(justFinished) }
                 if (next != uiState) uiState = next
-                if (tryImprovementAfterSetup && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                if (!offlineBuild && tryImprovementAfterSetup && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     tryImprovementAfterSetup = false
                     val trial = next.onboardingImprovementAction.takeIf { NetworkPolicy.activeRefusal(this@MainActivity) == null }
                     handleEvent(trial ?: HomeEvent.OpenSection(com.govorun.lite.ui.settings.SettingsPage.IMPROVEMENT))
@@ -305,7 +305,7 @@ class MainActivity : ComponentActivity() {
         if (uiState.ready && uiState.offerUpgradeKeyboard && upgradeSetup.openBeforeSettings(event)) return
         when (event) {
             is HomeEvent.OpenSection -> if (event.page == com.govorun.lite.ui.settings.SettingsPage.IMPROVEMENT) {
-                startActivity(Intent(this, StylizationActivity::class.java))
+                if (!offlineBuild) startActivity(Intent(this, StylizationActivity::class.java))
             } else startActivity(Intent(this, SettingsActivity::class.java)
                 .putExtra(SettingsActivity.EXTRA_PAGE, event.page.name))
             HomeEvent.PickKeyboard -> getSystemService(android.view.inputmethod.InputMethodManager::class.java)?.showInputMethodPicker()
