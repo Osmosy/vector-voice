@@ -119,7 +119,7 @@ internal fun DictionaryScreen(
                         ProductDivider()
                         SettingsSwitchRow(
                             title = "Узнавать названия на латинице по звучанию",
-                            summary = "Если в русской диктовке название записалось кириллицей, Говорун попробует подставить написание из вашего словаря.",
+                            summary = "Если в русской диктовке название записалось кириллицей, Vector Voice попробует подставить написание из вашего словаря.",
                             checked = phonetic,
                             enabled = enabled,
                             onCheckedChange = { phonetic = it; onPhonetic(it) },

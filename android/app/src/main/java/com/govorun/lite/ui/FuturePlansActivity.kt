@@ -23,6 +23,6 @@ internal fun Activity.openRuStoreReview() {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.main_pro_review_url))))
         HomePreferences.markReviewInviteSeen(this)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(this, "Не удалось открыть страницу Говоруна в RuStore", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Не удалось открыть страницу Vector Voice в RuStore", Toast.LENGTH_SHORT).show()
     }
 }

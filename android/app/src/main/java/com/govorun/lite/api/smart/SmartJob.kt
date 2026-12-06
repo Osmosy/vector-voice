@@ -60,14 +60,14 @@ internal data class SmartJob(
         /** Govorun's words for a wait, as the app shows them; the person's own steps name the step. */
         fun waitWords(code: String): String = SmartState.entries.firstOrNull { it.wire == code }?.message?.takeIf { it.isNotEmpty() }
             ?: when (code) {
-                SmartResult.STYLIZATION_TERMS -> "Примите условия улучшения текста в Говоруне"
+                SmartResult.STYLIZATION_TERMS -> "Примите условия улучшения текста в Vector Voice"
                 SmartResult.LIMIT_PERIOD -> "Лимит периода исчерпан"
                 ClientNetworkPolicy.OFFLINE -> "Включён «Офлайн» в Эхо"
                 ClientNetworkPolicy.ROAMING -> "Включён «Офлайн в роуминге» в Эхо"
                 SmartApi.BUSY -> "Ждёт своей очереди"
-                SmartApi.TIMEOUT -> "Сервис не ответил вовремя. Говорун повторит сам"
-                SmartApi.SERVER_ERROR -> "Сервис не обработал запрос. Говорун повторит сам"
-                else -> "Говорун повторит сам"
+                SmartApi.TIMEOUT -> "Сервис не ответил вовремя. Vector Voice повторит сам"
+                SmartApi.SERVER_ERROR -> "Сервис не обработал запрос. Vector Voice повторит сам"
+                else -> "Vector Voice повторит сам"
             }
     }
 }

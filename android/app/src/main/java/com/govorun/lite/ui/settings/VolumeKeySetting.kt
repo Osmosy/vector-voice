@@ -42,7 +42,7 @@ internal fun VolumeKeySetting(
             onDismissRequest = { asking = false },
             title = { Text("Диктовка кнопкой громкости") },
             text = {
-                Text("Включите спецвозможности для Говоруна, чтобы он мог распознавать удержание кнопки уменьшения громкости.")
+                Text("Включите спецвозможности для Vector Voice, чтобы он мог распознавать удержание кнопки уменьшения громкости.")
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -59,8 +59,8 @@ internal fun VolumeKeySetting(
 internal fun VolumeKeyRecoveryRow(serviceEnabled: Boolean, onClick: () -> Unit) {
     SettingsLinkRow(
         title = "Открыть спецвозможности",
-        summary = if (serviceEnabled) "Включите службу Говоруна заново, чтобы кнопка заработала."
-            else "Включите службу Говоруна, чтобы кнопка заработала.",
+        summary = if (serviceEnabled) "Включите службу Vector Voice заново, чтобы кнопка заработала."
+            else "Включите службу Vector Voice, чтобы кнопка заработала.",
         onClick = onClick,
     )
 }

@@ -8,7 +8,7 @@ import com.govorun.lite.account.GovorunAccountRepository
 import java.util.UUID
 
 internal fun ComponentActivity.openSubscriptionSupport(details: List<String>) {
-    val subject = Uri.encode("Говорун — подписка")
+    val subject = Uri.encode("Vector Voice — подписка")
     val body = Uri.encode(
         subscriptionSupportBody(GovorunAccountRepository.state.value.accountId, details),
     )

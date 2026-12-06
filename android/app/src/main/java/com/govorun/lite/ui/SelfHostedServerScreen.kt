@@ -50,7 +50,7 @@ internal fun ProcessingServers(
     onEdit: (String?) -> Unit,
 ) {
     SettingsSection("Сервер") {
-        SettingsRadioRow(title = "Говорун", selected = !usingServer, onClick = { if (usingServer) onChoose(null) })
+        SettingsRadioRow(title = "Vector Voice", selected = !usingServer, onClick = { if (usingServer) onChoose(null) })
         connections.forEach { server ->
             ProductDivider()
             val selected = usingServer && server.id == selectedId

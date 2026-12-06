@@ -217,7 +217,7 @@ private fun AccountLoginCard(
                         } else if (starterRequested) {
                             "Войдите, чтобы попробовать"
                         } else {
-                            "Войдите в Говорун"
+                            "Войдите в Vector Voice"
                         },
                         style = MaterialTheme.typography.titleMedium,
                     )
@@ -245,7 +245,7 @@ private fun AccountLoginCard(
                 if (!stylizationRequested) Text(
                     if (starterRequested) {
                         "После входа новый аккаунт получит пробный доступ без карты и подписки. " +
-                            "Если вы уже пользовались Говоруном, мы восстановим ваш текущий доступ."
+                            "Если вы уже пользовались Vector Voice, мы восстановим ваш текущий доступ."
                     } else {
                         "Войдите, чтобы попробовать улучшение диктовки и синхронизировать настройки, словарь, стили и статистику."
                     },

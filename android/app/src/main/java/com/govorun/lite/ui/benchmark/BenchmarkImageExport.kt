@@ -27,7 +27,7 @@ internal class BenchmarkImageExport(private val context: Context) {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_TEXT, text)
-                clipData = ClipData.newRawUri("Говорун — результат теста", uri)
+                clipData = ClipData.newRawUri("Vector Voice — результат теста", uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
         } catch (error: Exception) {
@@ -39,9 +39,9 @@ internal class BenchmarkImageExport(private val context: Context) {
     fun saveToGallery(bitmap: Bitmap): Uri {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "Говорун-тест-${System.currentTimeMillis()}.png")
+            put(MediaStore.Images.Media.DISPLAY_NAME, "Vector Voice-тест-${System.currentTimeMillis()}.png")
             put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-            put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Говорун")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Vector Voice")
             put(MediaStore.Images.Media.IS_PENDING, 1)
         }
         val uri = checkNotNull(resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values))

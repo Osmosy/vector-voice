@@ -82,7 +82,7 @@ class KeyboardHeader(context: Context, internal val settings: () -> Unit, intern
     internal var voiceAvailable = true
     internal var recovering = false
     internal var swipeWhileFinishing = false
-    val microphone = KeyboardIcons.headerButton(context, R.drawable.ic_govorun_bird, "Говорун: начать диктовку") {
+    val microphone = KeyboardIcons.headerButton(context, R.drawable.ic_govorun_bird, "Vector Voice: начать диктовку") {
         primaryAction()
     }
     val cancelButton = KeyboardIcons.headerButton(context, R.drawable.ic_record_trash, "Отменить диктовку") { cancelRecording() }

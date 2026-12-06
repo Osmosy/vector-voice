@@ -131,7 +131,7 @@ class SelfHostedServerActivity : ComponentActivity() {
             model = form.settings.model.trim(), apiKey = form.settings.apiKey.trim(),
         ))
         if (NetworkPolicy.activeRefusal(this) != null) {
-            editor = draft.copy(result = SelfHostedCheckResult("Сеть отключена для Говоруна"))
+            editor = draft.copy(result = SelfHostedCheckResult("Сеть отключена для Vector Voice"))
             return
         }
         val checking = draft.copy(testing = true, result = SelfHostedCheckResult("Проверяем подключение…"))

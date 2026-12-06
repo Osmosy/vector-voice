@@ -23,6 +23,8 @@ internal class BubblePalette(
 
     // Resolved from the bird colour and theme by [resolve].
     private var fillRgb = 0
+    // Idle surface stays neutral (Vector Voice): only recording takes the accent.
+    private var neutralRgb = 0
     private var onFill = 0
 
     val basePaint = fillPaint(0)
@@ -129,11 +131,12 @@ internal class BubblePalette(
         lastIconColors = null
         val tone = BirdColors.tone(context, birdColor)
         fillRgb = tone.fill and RGB
+        neutralRgb = surfaceColor and RGB
         onFill = tone.onFill or OPAQUE
         basePaint.color = composeIdleFill()
         legacyRecordingPaint.color = composeRecordingFill()
         legacyRecordingHaloPaint.color = RECORDING_HALO_ALPHA or fillRgb
-        idleHaloPaint.color = fillRgb or OPAQUE
+        idleHaloPaint.color = neutralRgb or OPAQUE
         dotPaint.color = idleBirdColor()
         invalidate()
     }
@@ -142,7 +145,7 @@ internal class BubblePalette(
         ((recordingAlphaFraction * 255).toInt() shl 24) or fillRgb
 
     private fun composeIdleFill(): Int =
-        ((idleAlphaFraction * 255).toInt() shl 24) or fillRgb
+        ((idleAlphaFraction * 255).toInt() shl 24) or neutralRgb
 
     private fun themeColor(attribute: Int, fallback: Int): Int {
         val value = TypedValue()
@@ -164,7 +167,7 @@ internal class BubblePalette(
         const val OPAQUE = 0xFF000000.toInt()
         const val RECORDING_HALO_ALPHA = 0x40000000
         const val FALLBACK_SURFACE = 0xFFECE6F0.toInt()
-        const val DEFAULT_IDLE_ALPHA = 9f / 14f
+        const val DEFAULT_IDLE_ALPHA = 6f / 14f
         const val DEFAULT_RECORDING_ALPHA = 1f
     }
 }

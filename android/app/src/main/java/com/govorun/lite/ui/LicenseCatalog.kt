@@ -8,11 +8,11 @@ internal class LicenseCatalog(private val assets: AssetManager) {
     private fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
 
     fun documents(): List<LicenseDocument> = buildList {
-        val project = "Говорун"
+        val project = "Vector Voice"
         add(LicenseDocument("Авторы клавиатуры", project) {
-            "Русские словари подсказок и свайпа — проект «Говорун».\n" +
-                "Декодер русского свайпа — Дмитрий Киселев (Говорун / Govorun).\n" +
-                "https://govorun.club\n\nКлавиатура Говоруна · Powered by FUTO Swipe technology"
+            "Русские словари подсказок и свайпа — проект «Vector Voice».\n" +
+                "Декодер русского свайпа — Дмитрий Киселев (Vector Voice / Govorun).\n" +
+                "https://govorun.club\n\nКлавиатура Vector Voice · Powered by FUTO Swipe technology"
         })
         val bundled = readAsset("third_party_licenses.txt")
         val appendixStart = sharedNotice.find(bundled)?.range?.first ?: bundled.length
@@ -74,7 +74,7 @@ internal class LicenseCatalog(private val assets: AssetManager) {
         "Каталог эмодзи · MIT" to "licenses/keyboard-emoji/MIT.txt",
         "AOSP LatinIME · Apache 2.0" to "licenses/keyboard-input/AOSP-NOTICE.txt",
         "Непрерывный ввод · RU" to "licenses/swipe-ru/ENGINE-NOTICE.txt",
-        "Декодер Говоруна · GPLv3" to "licenses/swipe-ru/DECODER-LICENSE.txt",
+        "Декодер Vector Voice · GPLv3" to "licenses/swipe-ru/DECODER-LICENSE.txt",
         "FUTO Swipe · модель" to "licenses/swipe-ru/FUTO-model-LICENSE.txt",
         "Словарь RU · источники" to "licenses/swipe-ru/NOTICE.txt",
         "Словарь Лебедева" to "licenses/swipe-ru/README_ru_RU.txt",

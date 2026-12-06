@@ -88,8 +88,8 @@ class HomeSnapshotReader(context: Context) {
             else -> "Завершите настройку"
         }
         val supporting = when {
-            justFinished && keyboardReady && ready -> "Птичка уже на клавиатуре"
-            justFinished && ready -> "Говорун уже ждёт рядом с клавиатурой"
+            justFinished && keyboardReady && ready -> "Кнопка Vector уже на клавиатуре"
+            justFinished && ready -> "Vector Voice уже ждёт рядом с клавиатурой"
             ready -> "Текст появляется там, где стоит курсор"
             else -> "Исправьте пункты ниже — займёт меньше минуты"
         }

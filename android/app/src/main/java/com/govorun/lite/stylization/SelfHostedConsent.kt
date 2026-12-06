@@ -3,7 +3,7 @@ package com.govorun.lite.stylization
 internal object SelfHostedConsent {
     const val NOTICE = "Текст, промпт и API-ключ (если задан) получит указанный сервер. Аудио остаётся на устройстве. Как хранится и защищается текст, зависит от выбранного сервера. Подключайте только сервер, которому доверяете."
     const val ACKNOWLEDGEMENT = "Я доверяю этому серверу и согласен передавать ему данные"
-    const val SUBSCRIPTION = "Свой сервер не расходует лимиты Говоруна и не отменяет подписку или её продление."
+    const val SUBSCRIPTION = "Свой сервер не расходует лимиты Vector Voice и не отменяет подписку или её продление."
 
     fun recipient(endpoint: String, proxyEnabled: Boolean = false, proxyURL: String = ""): String? {
         val value = selfHostedDecision(org.json.JSONObject().put("kind", "recipient")

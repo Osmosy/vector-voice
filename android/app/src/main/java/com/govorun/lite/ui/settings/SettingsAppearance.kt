@@ -60,9 +60,9 @@ import com.product.ui.SettingsCells
 import kotlin.math.roundToInt
 
 internal enum class BirdSettingsPage(val title: String) {
-    APPEARANCE("Птичка"),
+    APPEARANCE("Кнопка Vector"),
     CONTROLS("Управление диктовкой"),
-    VISIBILITY("Где показывать птичку"),
+    VISIBILITY("Где показывать кнопку Vector"),
 }
 
 @Composable
@@ -89,7 +89,7 @@ internal fun BirdSettingsDetails(
                     SettingsDivider()
                     SettingsLinkRow(
                         icon = PhosphorIcons.Regular.AppWindow,
-                        title = "Разрешить птичку",
+                        title = "Разрешить кнопку Vector",
                         summary = "Для показа поверх приложений откройте спецвозможности Android",
                         onClick = { onEvent(SettingsEvent.OpenAccessibility) },
                     )
@@ -170,7 +170,7 @@ private fun BirdControlSettings(state: SettingsUiState, onEvent: (SettingsEvent)
         if (state.dictationSurface != DictationSurface.KEYBOARD) {
             SettingsDivider()
             SettingsSwitchRow(
-                title = "Вибрация птички",
+                title = "Вибрация кнопки Vector",
                 summary = "Отклик при записи и двойной сигнал при ошибке",
                 checked = state.haptics,
                 onCheckedChange = { onEvent(SettingsEvent.Change(SettingsChange.SetHaptics(it))) },
@@ -328,7 +328,7 @@ internal fun BirdColorSetting(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Цвет птички", style = MaterialTheme.typography.bodyMedium)
+            Text("Цвет кнопки Vector", style = MaterialTheme.typography.bodyMedium)
             Text(
                 BirdColors.label(selected),
                 style = MaterialTheme.typography.labelSmall,
@@ -341,7 +341,7 @@ internal fun BirdColorSetting(
         ProductModalSheet(onDismissRequest = { sheetOpen = false }) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                 .padding(horizontal = ProductTokens.Spacing.Section).padding(bottom = ProductTokens.Spacing.Screen)) {
-                Text("Цвет птички", style = MaterialTheme.typography.titleLarge)
+                Text("Цвет кнопки Vector", style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(GovorunSpacing.large))
                 Column(Modifier.selectableGroup()) {
                     BirdColors.ids.chunked(3).forEach { row ->

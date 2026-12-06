@@ -59,7 +59,7 @@ internal object InputFieldFilter {
      *   - inputType TYPE_TEXT_VARIATION_FILTER — declared filter input
      *     (filterable list searches, dropdown filters)
      *
-     * Power users who do want voice search can enable the «Говорун:
+     * Power users who do want voice search can enable the «Vector Voice:
      * всегда» Quick Settings tile to bypass this filter for the whole
      * session — it's the explicit "voice everywhere" override.
      */

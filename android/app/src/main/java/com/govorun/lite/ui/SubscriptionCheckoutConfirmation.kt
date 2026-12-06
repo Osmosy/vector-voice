@@ -360,7 +360,7 @@ internal fun checkoutConfirmationPresentation(
             !planUpgrade -> "Сначала привяжите карту за 0 ₽ в банке. Затем спишем $dueNow за подписку."
             else ->
                 "Оплата откроется на защищённой странице Т‑Банка. " +
-                    "Результат Говорун проверит по данным банка."
+                    "Результат Vector Voice проверит по данным банка."
         },
         actionTitle = when {
             planUpgrade -> "Доплатить $dueNow"
@@ -373,7 +373,7 @@ internal fun checkoutConfirmationPresentation(
         consentCopy = "Подтверждаю показанные условия подписки и автопродление. " +
             "Автопродление можно отключить в любой момент. " +
             "Разрешаю передать подтверждённый email ООО «КЛАУДКАССИР» и ОФД " +
-            "для отправки чеков, а Говоруну — присылать обязательные уведомления " +
+            "для отправки чеков, а Vector Voice — присылать обязательные уведомления " +
             "о состоянии оплаты.",
         serverDateReady = if (bindingFirst) state.firstChargeDelaySeconds != null
             else firstChargeDate != null && renewalChargeDate != null &&

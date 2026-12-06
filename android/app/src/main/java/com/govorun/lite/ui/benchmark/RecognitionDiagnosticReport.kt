@@ -8,7 +8,7 @@ internal object RecognitionDiagnosticReport {
 
     /** The lines people paste into chats; the details below stay as they are. */
     fun summary(version: String, device: String, accelerator: String, speed: String) =
-        "Говорун $version — тест скорости распознавания на Android\n$device · $accelerator — $speed\n" +
+        "Vector Voice $version — тест скорости распознавания на Android\n$device · $accelerator — $speed\n" +
             "Во столько раз распознавание быстрее самой речи. Голосовой ввод на русском без интернета: govorun.club"
 
     fun render(system: String, state: String, stage: String, result: String = "", summary: String = ""): String {
@@ -29,7 +29,7 @@ internal object RecognitionDiagnosticReport {
                 appendLine()
                 appendLine("Подробности:")
             }
-            appendLine("Говорун — диагностический отчёт v1")
+            appendLine("Vector Voice — диагностический отчёт v1")
             appendLine(system)
             appendLine("Набор: gigaam-samples-v1 · 11290 / 71250 мс")
             appendLine("Движок: ONNX Runtime · GigaAM v4 E2E RNNT · ONNX")
@@ -39,7 +39,7 @@ internal object RecognitionDiagnosticReport {
             if (state == "failed") appendLine("Код: ${failureCode(stage)} · этап: $stage")
             if (result.isNotEmpty()) appendLine(result)
             appendLine("Микрофон, клавиатура, вставка и онлайн-обработка не тестировались.")
-            appendLine("Это скорость Говоруна на одинаковом аудио; движки Android и desktop различаются.")
+            appendLine("Это скорость Vector Voice на одинаковом аудио; движки Android и desktop различаются.")
             appendLine("Успешное распознавание подтверждает эту нагрузку, а не исправность всех драйверов.")
         }
     }

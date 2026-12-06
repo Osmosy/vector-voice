@@ -146,7 +146,7 @@ class BenchmarkActivity : ComponentActivity() {
         val memory = ActivityManager.MemoryInfo()
         getSystemService(ActivityManager::class.java).getMemoryInfo(memory)
         val cpu = if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL else Build.SUPPORTED_ABIS.firstOrNull() ?: "не определён"
-        return "Говорун ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${BuildConfig.BUILD_ID}\n" +
+        return "Vector Voice ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${BuildConfig.BUILD_ID}\n" +
             "${deviceName()} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
             "CPU: $cpu · доступно потоков: ${Runtime.getRuntime().availableProcessors()}\n" +
             "Память: ${memory.totalMem / 1_048_576} MiB\nДрайвер CPU: система Android; GPU в этом тесте не проверяется"
@@ -157,7 +157,7 @@ class BenchmarkActivity : ComponentActivity() {
     }
 
     private fun copyReport() {
-        getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Диагностика Говоруна", state.report))
+        getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Диагностика Vector Voice", state.report))
         Toast.makeText(this, "Отчёт скопирован", Toast.LENGTH_SHORT).show()
     }
 
@@ -189,7 +189,7 @@ class BenchmarkActivity : ComponentActivity() {
             version, device, if (result.provider == "nnapi") "NNAPI" else "CPU", speedText.replace('×', 'x'),
         )
         shareText = buildString {
-            appendLine("Говорун $version")
+            appendLine("Vector Voice $version")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, $provider")
             appendLine("Скорость: ${speedText.replace('×', 'x')}") // cp1251 forums turn «×» into «Ч»
             appendLine("11 сек: ${result.coldMs} / ${result.warmMs} мс, 71 сек: ${result.longMs} мс")

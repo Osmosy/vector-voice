@@ -21,7 +21,7 @@ internal enum class VolumeKeyRoute { PASS, DICTATE, APP }
 /**
  * Volume-down held (both parts off by default). Only Govorun has accessibility; it listens to the key and lends it.
  * When enabled, holding volume down uses the visible keyboard or bubble. On the lock
- * screen a hold records in Говорун Эхо when the person gave it the key in «API для приложений»; that switch alone decides it. A
+ * screen a hold records in Vector Voice when the person gave it the key in «API для приложений»; that switch alone decides it. A
  * short press, a call, an alarm or music: the key stays an ordinary volume key.
  */
 internal object VolumeKeyRules {

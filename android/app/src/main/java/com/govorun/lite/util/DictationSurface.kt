@@ -9,8 +9,8 @@ import android.view.inputmethod.InputMethodManager
 import com.govorun.lite.storage.GovorunPreferences
 
 enum class DictationSurface(val title: String) {
-    BIRD("Птичка"),
-    KEYBOARD("Клавиатура Говоруна"),
+    BIRD("Кнопка Vector"),
+    KEYBOARD("Клавиатура Vector Voice"),
 }
 
 internal object DictationSurfaceSettings {

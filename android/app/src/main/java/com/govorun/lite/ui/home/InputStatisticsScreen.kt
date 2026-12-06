@@ -48,7 +48,7 @@ internal fun InputStatisticsScreen(state: StatisticsState, back: () -> Unit, syn
                 val keyboardNote = when {
                     week.characters > 0 -> "Знаков на этом телефоне · ${number(week.characters)}"
                     input.total.keys > 0 -> "На этом телефоне"
-                    else -> "Учёт с первого слова на клавиатуре Говоруна"
+                    else -> "Учёт с первого слова на клавиатуре Vector Voice"
                 }
                 SettingsSummaryRow("На клавиатуре", week.keys.wordsLabel(), summary = keyboardNote)
                 ProductDivider()

@@ -188,7 +188,7 @@ private fun StyleControls(
     onEdit: (CustomStylePreset) -> Unit,
 ) {
     if (pausedByOwnServer) {
-        StyleCardNote("Чтобы использовать стили Говоруна, отключите свой сервер.")
+        StyleCardNote("Чтобы использовать стили Vector Voice, отключите свой сервер.")
         return
     }
     FlowRow(

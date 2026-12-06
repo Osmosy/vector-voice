@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.flow.first
 
 /**
- * Govorun's bridge for Говорун Эхо, and for no other app ([EchoApp]): status, Govorun's screens and «Улучшить через Говорун».
+ * Govorun's bridge for Vector Voice, and for no other app ([EchoApp]): status, Govorun's screens and «Улучшить через Vector Voice».
  * The caller's package must match its Binder UID, be Echo by its signature and have the access to recognition the person gave
  * it. getStatus is answered from memory; an improvement leaves only from runTask, through Govorun's own text improvement.
  */
@@ -64,7 +64,7 @@ class SmartService : Service() {
 
         override fun createAction(clientPackage: String?, action: String?): PendingIntent {
             val identity = caller(clientPackage) ?: throw SecurityException("Calling package does not match Binder UID")
-            if (!EchoApp.matches(identity)) throw SecurityException("The smart functions are Говорун Эхо's only")
+            if (!EchoApp.matches(identity)) throw SecurityException("The smart functions are Vector Voice's only")
             return SmartActions.create(this@SmartService, identity, action.orEmpty(), authorizations)
         }
 

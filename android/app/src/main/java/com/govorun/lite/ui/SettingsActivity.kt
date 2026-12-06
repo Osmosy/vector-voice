@@ -176,7 +176,7 @@ class SettingsActivity : ComponentActivity() {
                     )
                     val clipboard = getSystemService(android.content.ClipboardManager::class.java)
                     if (clipboard == null) false else {
-                        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Журнал Говоруна", text))
+                        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Журнал Vector Voice", text))
                         true
                     }
                 }

@@ -39,7 +39,7 @@ internal fun RecordingModeStep(selectedMode: String, onSelect: (String) -> Unit)
         Column(Modifier.padding(ProductTokens.Spacing.Section).selectableGroup()) {
             ModeOption(
                 title = "Фразой целиком", wholePhrase = true,
-                description = "Вставка по нажатию на птичку.\nЭтот режим используется для улучшения текста.",
+                description = "Вставка по нажатию на кнопку Vector.\nЭтот режим используется для улучшения текста.",
                 selected = selectedMode == RecordingModePrefs.REPEAT_TAP,
                 onSelect = { onSelect(RecordingModePrefs.REPEAT_TAP) },
             )

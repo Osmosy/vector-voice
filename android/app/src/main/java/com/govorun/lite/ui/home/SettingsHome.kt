@@ -54,7 +54,7 @@ import com.product.ui.SettingsCells
 import com.product.ui.SettingsLinkRow
 import com.product.ui.productScreenPadding
 
-private const val KEYBOARD_BENEFIT = "На клавиатуре Говоруна можно диктовать, набирать слова свайпом и редактировать написанное."
+private const val KEYBOARD_BENEFIT = "На клавиатуре Vector Voice можно диктовать, набирать слова свайпом и редактировать написанное."
 
 @Composable
 internal fun SettingsHome(
@@ -107,14 +107,14 @@ internal fun SettingsHome(
         !state.offerUpgradeKeyboard && !showImprovement && !state.stylization.termsRequired && !showFailure &&
         updateCard == null && notification == null
     BackHandler(enabled = onReturnToEditor != null) { onReturnToEditor?.invoke() }
-    ProductScaffold(title = "Говорун", onBack = onReturnToEditor, trailingAction = {
+    ProductScaffold(title = "Vector Voice", onBack = onReturnToEditor, trailingAction = {
         TodayInputMetric(state.statistics) { statisticsOpen = true }
         HomeAccountAction(state.account) { onEvent(HomeEvent.OpenAccount) }
     }) { insets ->
         LazyColumn(Modifier.fillMaxSize().padding(insets), state = listState, contentPadding = productScreenPadding(),
             verticalArrangement = Arrangement.spacedBy(ProductTokens.Spacing.Md)) {
             if (state.offerUpgradeKeyboard) item("keyboard-intro") {
-                SettingsMessageCard(PhosphorIcons.Regular.Keyboard, "Попробуйте клавиатуру Говоруна") {
+                SettingsMessageCard(PhosphorIcons.Regular.Keyboard, "Попробуйте клавиатуру Vector Voice") {
                     Text(KEYBOARD_BENEFIT, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Button(onClick = { onEvent(HomeEvent.OpenUpgradeSetup) }) { Text("Выбрать способ ввода") }
                 }
@@ -131,8 +131,8 @@ internal fun SettingsHome(
                         val title = if (state.offerImprovementTrial) "Попробуйте улучшение текста" else "Улучшение текста"
                         SettingsMessageCard(PhosphorIcons.Regular.Sparkle, title) {
                             Text(if (state.offerImprovementTrial)
-                                "Говорун уберёт повторы и оговорки и оформит диктовку как связный текст."
-                                else "Нажмите птичку, продиктуйте пару предложений и нажмите ещё раз. Говорун вставит улучшенный текст.")
+                                "Vector Voice уберёт повторы и оговорки и оформит диктовку как связный текст."
+                                else "Нажмите кнопку Vector, продиктуйте пару предложений и нажмите ещё раз. Vector Voice вставит улучшенный текст.")
                             if (state.offerImprovementTrial) Button(onClick = { onEvent(state.stylization.styleSetupEvent) }) {
                                 Text(if (state.stylization.signedIn) "Попробовать улучшение" else "Войти и попробовать")
                             }
@@ -161,7 +161,7 @@ internal fun SettingsHome(
                 }
                 state.desktopNoticeAvailable -> item("desktop") {
                     HomeNoticeCard(
-                        title = "Говорун на компьютере",
+                        title = "Vector Voice на компьютере",
                         text = "На macOS и Windows тоже можно диктовать письма, сообщения и заметки.",
                         icon = PhosphorIcons.Regular.Laptop,
                         action = "Посмотреть версии",
@@ -177,7 +177,7 @@ internal fun SettingsHome(
                     }
                     val dismiss = { HomePreferences.markReviewInviteSeen(context); invite = false }
                     HomeNoticeCard(
-                        title = "Как вам диктовка в Говоруне?", text = "", icon = PhosphorIcons.Regular.ChatCircle,
+                        title = "Как вам диктовка в Vector Voice?", text = "", icon = PhosphorIcons.Regular.ChatCircle,
                         action = "Оставить отзыв", onAction = { dismiss(); onEvent(HomeEvent.OpenReview) },
                         onClose = dismiss,
                     )
@@ -230,7 +230,7 @@ private fun HomeSettingsSections(state: HomeUiState, onEvent: (HomeEvent) -> Uni
                 onClick = { onEvent(HomeEvent.OpenSection(SettingsPage.DICTATION)) })
             2 -> if (state.dictationSurface == DictationSurface.KEYBOARD) {
                 SettingsLinkRow(PhosphorIcons.Regular.Keyboard, "Клавиатура", onClick = { onEvent(HomeEvent.OpenKeyboard) })
-            } else SettingsLinkRow(ImageVector.vectorResource(R.drawable.ic_bird_24), "Птичка", onClick = { onEvent(HomeEvent.OpenBird) })
+            } else SettingsLinkRow(ImageVector.vectorResource(R.drawable.ic_bird_24), "Кнопка Vector", onClick = { onEvent(HomeEvent.OpenBird) })
             3 -> SettingsLinkRow(PhosphorIcons.Regular.GearSix, "Приложение",
                 onClick = { onEvent(HomeEvent.OpenSection(SettingsPage.APPLICATION)) })
         }

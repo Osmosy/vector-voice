@@ -41,7 +41,7 @@ data class HomeUiState(
     companion object {
         fun loading() = HomeUiState(
             ready = false,
-            headline = "Говорун",
+            headline = "Vector Voice",
             supportingText = "Проверяем готовность…",
             issues = emptyList(),
             statistics = StatisticsState(),

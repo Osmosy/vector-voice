@@ -37,13 +37,13 @@
     <string name="onb_surface_title">Выберите способ ввода</string>
     <string name="onb_surface_keyboard_recommendation">Рекомендуемый способ ввода</string>
     <string name="onb_surface_keyboard_summary">Диктуйте, правьте и улучшайте текст прямо с клавиатуры.</string>
-    <string name="onb_surface_keyboard_hold_hint">Удерживайте птичку, пока говорите. Отпустите, чтобы вставить текст.</string>
+    <string name="onb_surface_keyboard_hold_hint">Удерживайте кнопку Vector, пока говорите. Отпустите, чтобы вставить текст.</string>
     <string name="onb_surface_keep_keyboard">Оставить свою клавиатуру</string>
-    <string name="onb_surface_bird_summary">Плавающая птичка для диктовки.\nМеньше возможностей для правки.</string>
+    <string name="onb_surface_bird_summary">Плавающая кнопка Vector для диктовки.\nМеньше возможностей для правки.</string>
     <string name="onb_surface_bird_android12_note">На Android 12 в некоторых редакторах текст может вставиться дважды.</string>
     <string name="onb_surface_change_later">Этот выбор можно изменить позже в разделе «Диктовка».</string>
-    <string name="onb_try_tap_to_start">Нажмите на птичку и попробуйте набрать текст голосом</string>
-    <string name="onb_try_tap_to_grant">Нажмите на птичку и попробуйте набрать текст голосом</string>
+    <string name="onb_try_tap_to_start">Нажмите на кнопку Vector и попробуйте набрать текст голосом</string>
+    <string name="onb_try_tap_to_grant">Нажмите на кнопку Vector и попробуйте набрать текст голосом</string>
     <!-- Sub-hint shown only at the moment the system mic-permission dialog is
          about to appear. Steers the user toward "При использовании
          приложения" — picking "Только в этот раз" causes Android to silently
@@ -76,29 +76,29 @@
     <string name="main_ready">Всё готово</string>
     <string name="main_needs_setup">Нужна настройка</string>
     <string name="main_just_finished">Всё готово!</string>
-    <string name="main_just_finished_sub">Откройте любое поле для ввода текста — птичка появится рядом с клавиатурой. Нажмите на неё — и говорите.</string>
-    <string name="main_hint">Откройте любое поле для ввода текста — птичка появится рядом с клавиатурой. Нажмите на неё — и говорите.</string>
+    <string name="main_just_finished_sub">Откройте любое поле для ввода текста — кнопка Vector появится рядом с клавиатурой. Нажмите на неё — и говорите.</string>
+    <string name="main_hint">Откройте любое поле для ввода текста — кнопка Vector появится рядом с клавиатурой. Нажмите на неё — и говорите.</string>
     <string name="main_engine_credit">Движок — GigaAM v4 от Сбера, лицензия MIT.</string>
     <string name="main_card_mic_title">Включите микрофон</string>
     <string name="main_card_mic_body">Без микрофона Vector Voice не услышит, что вы говорите. Выберите Разрешения → Микрофон → Разрешить во время использования приложения.</string>
     <string name="main_card_mic_button">Перейти в настройки</string>
     <string name="main_card_service_title">Включите Vector Voice</string>
-    <string name="main_card_service_body">Птичка не появится в других программах, пока вы не включили «Vector Voice — голосовой ввод» в специальных возможностях.</string>
+    <string name="main_card_service_body">Кнопка Vector не появится в других программах, пока вы не включили «Vector Voice — голосовой ввод» в специальных возможностях.</string>
     <string name="main_card_service_button">Разрешить специальные возможности</string>
     <string name="main_card_battery_title">Разрешите работу в фоне</string>
-    <string name="main_card_battery_body">Без этого Android со временем может выгрузить Vector Voice, и птичка перестанет появляться — пока вы заново не откроете приложение.</string>
+    <string name="main_card_battery_body">Без этого Android со временем может выгрузить Vector Voice, и кнопка Vector перестанет появляться — пока вы заново не откроете приложение.</string>
 
 
     <string name="main_needs_setup_sub">Несколько мелочей надо подкрутить — карточки ниже подскажут, что и где.</string>
     <string name="main_disable_service">Выключить Vector Voice</string>
     <string name="main_disable_service_title">Выключить Vector Voice?</string>
-    <string name="main_disable_service_hint">Vector Voice перестанет работать прямо сейчас. Птичка пропадёт во всех программах. Чтобы включить обратно, придётся снова открыть «Специальные возможности» Android и заново разрешить там Vector Voice работать.</string>
+    <string name="main_disable_service_hint">Vector Voice перестанет работать прямо сейчас. Кнопка Vector пропадёт во всех программах. Чтобы включить обратно, придётся снова открыть «Специальные возможности» Android и заново разрешить там Vector Voice работать.</string>
 
     <!-- Settings: tapping the switch while Vector Voice is OFF opens this dialog
          so the user isn't left without a way back into the accessibility
          settings screen. -->
     <string name="main_enable_service_title">Vector Voice сейчас выключен</string>
-    <string name="main_enable_service_body">Чтобы снова видеть птичку над клавиатурой, включите Vector Voice в специальных возможностях Android.</string>
+    <string name="main_enable_service_body">Чтобы снова видеть кнопку Vector над клавиатурой, включите Vector Voice в специальных возможностях Android.</string>
     <string name="main_open_accessibility">Открыть специальные возможности</string>
 
     <!-- Main screen: usage stats -->
@@ -120,20 +120,20 @@
 
     <!-- Settings screen -->
     <string name="settings_title">Настройки</string>
-    <string name="settings_section_bubble">Птичка</string>
+    <string name="settings_section_bubble">Кнопка Vector</string>
     <string name="settings_section_service">Vector Voice</string>
     <string name="settings_transparency_title">Прозрачность</string>
-    <string name="settings_transparency_body">Насколько птичка просвечивает фон приложения.</string>
+    <string name="settings_transparency_body">Насколько кнопка Vector просвечивает фон приложения.</string>
     <string name="settings_haptics_title">Вибрация при нажатии</string>
     <string name="settings_haptics_body">Короткая вибрация, когда запись начинается и заканчивается.</string>
     <string name="settings_hide_in_search_title">Скрывать в строках поиска</string>
-    <string name="settings_hide_in_search_body">Птичка не появляется, когда открыта строка поиска.</string>
+    <string name="settings_hide_in_search_body">Кнопка Vector не появляется, когда открыта строка поиска.</string>
     <string name="settings_section_appearance">Внешний вид</string>
     <string name="settings_section_visibility">Где показывать</string>
     <string name="settings_section_recording">Диктовка</string>
     <string name="settings_section_text">Обработка</string>
     <string name="settings_bubble_lock_title">Зафиксировать позицию</string>
-    <string name="settings_bubble_lock_body">Птичка не двигается при случайных касаниях.</string>
+    <string name="settings_bubble_lock_body">Кнопка Vector не двигается при случайных касаниях.</string>
     <string name="settings_voice_suffix_title">Помечать голосовой ввод</string>
     <string name="settings_voice_suffix_body">Короткая или расширенная метка голосового ввода.</string>
     <string name="settings_stylization_title">Улучшение текста</string>
@@ -147,15 +147,15 @@
     <string name="settings_service_on_title">Vector Voice включен</string>
     <string name="settings_service_on_body">Нажмите, чтобы выключить.</string>
     <string name="settings_service_off_title">Vector Voice выключен</string>
-    <string name="settings_service_off_body">Нажмите, чтобы включить. Птичка не появляется, пока Vector Voice не разрешены специальные возможности Android.</string>
+    <string name="settings_service_off_body">Нажмите, чтобы включить. Кнопка Vector не появляется, пока Vector Voice не разрешены специальные возможности Android.</string>
     <string name="settings_disable_body">Vector Voice перестанет появляться над клавиатурой.</string>
 
     <string name="settings_bubble_size_title">Размер</string>
-    <string name="settings_bubble_size_body">Какого размера птичка появляется над клавиатурой.</string>
+    <string name="settings_bubble_size_body">Какого размера кнопка Vector появляется над клавиатурой.</string>
     <string name="settings_bubble_edge_margin_title">Отступ от края</string>
-    <string name="settings_bubble_edge_margin_body">Насколько далеко птичка от края экрана.</string>
+    <string name="settings_bubble_edge_margin_body">Насколько далеко кнопка Vector от края экрана.</string>
     <string name="settings_bubble_side_title">Сторона экрана</string>
-    <string name="settings_bubble_side_body">С какой стороны экрана появляется птичка.</string>
+    <string name="settings_bubble_side_body">С какой стороны экрана появляется кнопка Vector.</string>
     <string name="settings_bubble_side_left">Слева</string>
     <string name="settings_bubble_side_right">Справа</string>
     <string name="settings_reset">Восстановить настройки</string>
@@ -168,7 +168,7 @@
     <string name="stylization_beta_notice">Улучшение текста — бета-версия. Сервис тестируется, возможны ошибки. По итогам тестирования мы решим, продолжать ли его работу и на каких условиях.</string>
     <string name="stylization_intro">Подключите доступ, выберите стиль и включите стилизацию.</string>
     <string name="stylization_enable_title">Применять выбранный стиль</string>
-    <string name="stylization_enable_body">Договорите мысль и снова нажмите птичку. Короткие фразы вставятся сразу; запись до 5 минут обработается целиком.</string>
+    <string name="stylization_enable_body">Договорите мысль и снова нажмите кнопку Vector. Короткие фразы вставятся сразу; запись до 5 минут обработается целиком.</string>
     <string name="stylization_short_phrase_notice">Короткие фразы вставляются сразу. Со стилями запись длится до 5 минут и обрабатывается целиком.</string>
     <string name="stylization_recording_limit_warning">Осталась 1 минута. Запись завершится и обработается целиком.</string>
     <string name="recording_mode_after_pause_disables_styles">Стили выключены: режим после паузы работает локально</string>
@@ -206,7 +206,7 @@
     <string name="bubble_a11y_live_recording">Идёт запись</string>
     <string name="bubble_a11y_recording">Vector Voice записывает. Нажмите ещё раз, чтобы завершить</string>
     <string name="bubble_a11y_hold_recording">Vector Voice записывает. Отпустите, чтобы вставить текст</string>
-    <string name="bubble_a11y_confirm_recording">Vector Voice записывает. Нажмите птичку снова для отправки или выберите отмену</string>
+    <string name="bubble_a11y_confirm_recording">Vector Voice записывает. Нажмите кнопку Vector снова для отправки или выберите отмену</string>
     <string name="bubble_a11y_processing">Vector Voice обрабатывает текст</string>
     <string name="bubble_a11y_fallback">Стилизация не выполнена. Вставлен локальный текст</string>
     <string name="bubble_a11y_action_start_recording">Начать запись</string>
@@ -315,7 +315,7 @@
 
     <string name="settings_keep_screen_title">Не блокировать экран</string>
     <string name="settings_keep_screen_body_off">Экран блокируется как обычно</string>
-    <string name="settings_keep_screen_body_on">Птичка не даёт экрану блокироваться, пока слушает</string>
+    <string name="settings_keep_screen_body_on">Кнопка Vector не даёт экрану блокироваться, пока слушает</string>
 
     <string name="settings_auto_stop_title">Остановить запись через</string>
     <string name="settings_auto_stop_body">Если вы забудете завершить диктовку</string>
@@ -343,16 +343,16 @@
     <string name="tile_label">Всегда на экране</string>
     <string name="tile_subtitle_always">Постоянный показ</string>
     <string name="tile_subtitle_default">Обычный режим</string>
-    <string name="tile_subtitle_service_off">Разрешите птичку в Android</string>
+    <string name="tile_subtitle_service_off">Разрешите кнопку Vector в Android</string>
 
     <!-- App filter screen -->
-    <string name="title_app_filter">Где показывать птичку</string>
+    <string name="title_app_filter">Где показывать кнопку Vector</string>
     <string name="filter_blacklist">Во всех, кроме выбранных</string>
     <string name="filter_whitelist">Только в выбранных</string>
-    <string name="app_filter_desc_blacklist">Скрывать птичку в отмеченных приложениях</string>
-    <string name="app_filter_desc_whitelist">Показывать птичку только в отмеченных приложениях</string>
+    <string name="app_filter_desc_blacklist">Скрывать кнопку Vector в отмеченных приложениях</string>
+    <string name="app_filter_desc_whitelist">Показывать кнопку Vector только в отмеченных приложениях</string>
     <string name="hint_search_app">Найти приложение</string>
-    <string name="app_filter_tile_note">Быстрая настройка «Всегда на экране» показывает птичку в любом приложении независимо от выбранного правила</string>
+    <string name="app_filter_tile_note">Быстрая настройка «Всегда на экране» показывает кнопку Vector в любом приложении независимо от выбранного правила</string>
 
     <!-- Settings row for app filter -->
     <string name="settings_app_filter_title">Выбрать приложения</string>

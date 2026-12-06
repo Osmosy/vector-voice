@@ -91,7 +91,7 @@ internal fun DictationSettings(
         } else if (state.dictationSurface == null) {
             SettingsLinkRow(
                 icon = ImageVector.vectorResource(R.drawable.ic_bird_24),
-                title = "Настройки птички",
+                title = "Настройки кнопки Vector",
                 summary = "Внешний вид, управление и приложения",
                 onClick = { onOpenBirdPage(BirdSettingsPage.APPEARANCE) },
             )
@@ -124,7 +124,7 @@ internal fun DictationSettings(
             icon = PhosphorIcons.Regular.DeviceMobile,
             title = "Не блокировать экран",
             summary = if (state.keepScreenOn) {
-                "Пока Говорун записывает речь"
+                "Пока Vector Voice записывает речь"
             } else {
                 "Android блокирует экран как обычно"
             },
@@ -230,7 +230,7 @@ internal fun ApplicationSettings(
         )
     }
     SettingsSection("Дополнения") {
-        SettingsLinkRow(icon = PhosphorIcons.Regular.Waveform, title = "Говорун Эхо",
+        SettingsLinkRow(icon = PhosphorIcons.Regular.Waveform, title = "Vector Voice",
             summary = "Голосовые заметки с расшифровкой",
             onClick = { onEvent(SettingsEvent.OpenProducts) })
         SettingsDivider()
@@ -272,7 +272,7 @@ internal fun ApplicationSettings(
         SettingsLinkRow(
             icon = PhosphorIcons.Regular.ShieldCheck,
             title = "Спецвозможности Android",
-            summary = "Птичка поверх приложений и удержание кнопки громкости",
+            summary = "Кнопка Vector поверх приложений и удержание кнопки громкости",
             value = when {
                 !state.serviceEnabled -> "Выключено"
                 !state.serviceConnected -> "Нет связи со службой"
@@ -284,7 +284,7 @@ internal fun ApplicationSettings(
     SettingsSection("Справка") {
         SettingsLinkRow(
             icon = PhosphorIcons.Regular.Question, title = "Как начать",
-            summary = "Повторить знакомство с Говоруном",
+            summary = "Повторить знакомство с Vector Voice",
             onClick = { onEvent(SettingsEvent.ReplayOnboarding) },
         )
         SettingsDivider()

@@ -74,7 +74,7 @@ internal fun JournalScreen(state: SettingsUiState, onBack: () -> Unit, onEvent: 
                     FeedCard {
                         Column(Modifier.padding(ProductTokens.Spacing.Section), verticalArrangement = Arrangement.spacedBy(ProductTokens.Spacing.Lg)) {
                             Text("Голосовой ввод не подключён", style = MaterialTheme.typography.titleMedium)
-                            Text("Выключите и снова включите «Говорун — голосовой ввод» в спецвозможностях Android.",
+                            Text("Выключите и снова включите «Vector Voice — голосовой ввод» в спецвозможностях Android.",
                                 style = MaterialTheme.typography.bodyMedium)
                             TextButton(onClick = { onEvent(SettingsEvent.OpenAccessibility) }) {
                                 Text("Проверить в настройках Android")
@@ -88,7 +88,7 @@ internal fun JournalScreen(state: SettingsUiState, onBack: () -> Unit, onEvent: 
                     Column(Modifier.fillMaxWidth().padding(ProductTokens.Spacing.Section),
                         verticalArrangement = Arrangement.spacedBy(ProductTokens.Spacing.Lg)) {
                         Text("Пока нет событий", style = MaterialTheme.typography.bodyMedium)
-                        Text("Здесь будут события работы Говоруна.",
+                        Text("Здесь будут события работы Vector Voice.",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

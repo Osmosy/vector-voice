@@ -2,7 +2,7 @@ package com.govorun.lite.api.smart
 
 import com.govorun.lite.account.NO_INTERNET_MESSAGE
 
-/** Говорун Эхо's bridge to Govorun (AIDL com.govorun.api.smart.v1): status, Govorun's screens and «Улучшить через Говорун». */
+/** Vector Voice's bridge to Govorun (AIDL com.govorun.api.smart.v1): status, Govorun's screens and «Улучшить через Vector Voice». */
 internal object SmartApi {
     const val SERVICE_ACTION = "com.govorun.api.smart.v1.BIND"
     /** 3: one common text-task contract; Echo and Govorun are updated together. */
@@ -50,9 +50,9 @@ internal object SmartApi {
 /** Govorun's answer to «may the app ask now?», with Govorun's own words for it. */
 internal enum class SmartState(val wire: String, val message: String) {
     READY("ready", ""),
-    NOT_AUTHORIZED("not_authorized", "Разрешите умные функции в Говоруне"),
-    NOT_SIGNED_IN("not_signed_in", "Умные функции работают через аккаунт Говоруна"),
-    OFFLINE("offline", "В Говоруне сеть выключена в меню"),
+    NOT_AUTHORIZED("not_authorized", "Разрешите умные функции в Vector Voice"),
+    NOT_SIGNED_IN("not_signed_in", "Умные функции работают через аккаунт Vector Voice"),
+    OFFLINE("offline", "В Vector Voice сеть выключена в меню"),
     ROAMING("roaming", "Роуминг: включён офлайн"),
     NO_NETWORK("no_network", NO_INTERNET_MESSAGE),
     UNAVAILABLE("unavailable", "Временно недоступно"),
@@ -73,8 +73,8 @@ internal data class SmartRefusal(val code: String, val message: String, val retr
                 SmartApi.REJECTED_INPUT -> "Запрос отклонён: неверный формат или параметры"
                 SmartResult.TOO_LONG -> "Превышен лимит размера запроса. Сократите текст или разделите заметку"
                 SmartResult.TOO_SHORT -> "Недостаточно текста для обработки"
-                SmartResult.LIMIT_PERIOD -> "Достигнут лимит за период. Подробнее — в Говоруне"
-                SmartResult.STYLIZATION_TERMS -> "Примите условия улучшения текста в Говоруне"
+                SmartResult.LIMIT_PERIOD -> "Достигнут лимит за период. Подробнее — в Vector Voice"
+                SmartResult.STYLIZATION_TERMS -> "Примите условия улучшения текста в Vector Voice"
                 SmartApi.TIMEOUT -> "Сервер не ответил вовремя"
                 SmartApi.CANCELLED -> "Задача отменена"
                 SmartApi.BUSY -> "Запрос ждёт своей очереди"

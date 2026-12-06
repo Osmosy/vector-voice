@@ -5,7 +5,7 @@
     android:viewportHeight="24">
     <path
         android:strokeColor="@android:color/white"
-        android:strokeWidth="2.25"
+        android:strokeWidth="2.4"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="@string/bird_body_path" />

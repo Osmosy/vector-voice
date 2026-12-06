@@ -33,8 +33,8 @@ internal class AccountConnectionObservation {
 
 internal const val NO_INTERNET_MESSAGE = "Нет доступа к интернету"
 private const val NO_INTERNET_HINT = "Проверьте подключение к интернету."
-internal const val ACCOUNT_SERVICE_UNREACHABLE_MESSAGE = "Нет связи с сервисом «Говоруна»"
-private const val ACCOUNT_NETWORK_BLOCKED_MESSAGE = "Доступ к сети для «Говоруна» ограничен"
+internal const val ACCOUNT_SERVICE_UNREACHABLE_MESSAGE = "Нет связи с сервисом «Vector Voice»"
+private const val ACCOUNT_NETWORK_BLOCKED_MESSAGE = "Доступ к сети для «Vector Voice» ограничен"
 
 internal fun networkRefusalMessage(refusal: NetworkRefusal): String = when (refusal) {
     NetworkRefusal.OFFLINE -> "Офлайн · Выключите в меню"

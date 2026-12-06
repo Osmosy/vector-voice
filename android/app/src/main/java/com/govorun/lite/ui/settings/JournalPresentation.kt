@@ -77,8 +77,8 @@ private fun lifecycleRow(reason: LifecycleDiagnosticReason, day: String, time: S
         LifecycleDiagnosticReason.CHECK_SAMPLES_FAILED,
         LifecycleDiagnosticReason.CHECK_MODEL_FAILED,
         LifecycleDiagnosticReason.CHECK_RECOGNITION_FAILED -> lifecycleDiagnosticSummary(reason)
-        LifecycleDiagnosticReason.SERVICE_CONNECTED -> "Птичка подключена"
-        LifecycleDiagnosticReason.SERVICE_STOPPED -> "Служба птички остановлена"
+        LifecycleDiagnosticReason.SERVICE_CONNECTED -> "Кнопка Vector подключена"
+        LifecycleDiagnosticReason.SERVICE_STOPPED -> "Служба кнопки Vector остановлена"
         LifecycleDiagnosticReason.SERVICE_INTERRUPTED -> "Android запросил прерывание службы"
         LifecycleDiagnosticReason.BIRD_NO_TEXT -> "Запись без текста"
         LifecycleDiagnosticReason.BIRD_NO_AUDIO -> "Запись без звука"
@@ -128,7 +128,7 @@ private fun lifecycleRow(reason: LifecycleDiagnosticReason, day: String, time: S
     val serviceEvent = reason.name.startsWith("BIRD_") || reason in setOf(LifecycleDiagnosticReason.SERVICE_CONNECTED,
         LifecycleDiagnosticReason.SERVICE_STOPPED, LifecycleDiagnosticReason.SERVICE_INTERRUPTED)
     return DiagnosticEventRow(day, time, title, detail, attention,
-        category = if (checkEvent) "Распознавание" else if (serviceEvent) "Птичка"
+        category = if (checkEvent) "Распознавание" else if (serviceEvent) "Кнопка Vector"
             else if (reason == LifecycleDiagnosticReason.ACCOUNT_ENDED_BY_SERVER) "Аккаунт" else "Приложение",
         success = reason == LifecycleDiagnosticReason.SERVICE_CONNECTED || reason == LifecycleDiagnosticReason.CHECK_COMPLETED)
 }

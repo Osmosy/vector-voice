@@ -180,13 +180,13 @@ internal fun KeyboardHeader.renderPanel(p: Palette,words: List<String>,status: S
 internal fun KeyboardHeader.updateMicrophoneDescription() {
     val description = when {
         floatingDock.collapsed -> "Развернуть плавающую панель"
-        phase == VoicePhase.PROCESSING -> "Говорун обрабатывает запись"
+        phase == VoicePhase.PROCESSING -> "Vector Voice обрабатывает запись"
         !voiceAvailable -> "Диктовка недоступна в этом поле"
         active && heldRecording && !floating -> "Удержание записи; отведите в сторону для отмены"
-        canConfirm() -> "Говорун: завершить диктовку и вставить текст"
+        canConfirm() -> "Vector Voice: завершить диктовку и вставить текст"
         compactMode && recovering -> "Начать новую диктовку"
-        floating -> "Говорун: начать диктовку"
-        else -> "Говорун: начать диктовку; удерживайте для записи до отпускания"
+        floating -> "Vector Voice: начать диктовку"
+        else -> "Vector Voice: начать диктовку; удерживайте для записи до отпускания"
     }
     microphone.contentDescription = if (!compactMode && !active && canSwipeLayout && Appearance.prefs(context).keyboardPanelGesturesEnabled()) {
         "$description. Свайп вниз по верхней панели сворачивает клавиатуру"

@@ -230,7 +230,7 @@ object NotificationRepository {
 
     fun createChannels() {
         val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel("govorun_messages", "Уведомления Говоруна", NotificationManager.IMPORTANCE_DEFAULT)
+        manager.createNotificationChannel(NotificationChannel("govorun_messages", "Уведомления Vector Voice", NotificationManager.IMPORTANCE_DEFAULT)
             .apply { setSound(null, null); enableVibration(false) })
         manager.deleteNotificationChannel("govorun_updates")
         manager.deleteNotificationChannel("govorun_offers")

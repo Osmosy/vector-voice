@@ -24,8 +24,8 @@ internal fun OnlineAccessCard(
     SettingsSection {
         if (!state.hasAccess) {
             Text(
-                if (state.signedIn) "Для улучшения текста нужен доступ к сервису Говоруна."
-                else "Говорун убирает повторы и оговорки из диктовки. Войдите, чтобы попробовать.",
+                if (state.signedIn) "Для улучшения текста нужен доступ к сервису Vector Voice."
+                else "Vector Voice убирает повторы и оговорки из диктовки. Войдите, чтобы попробовать.",
                 modifier = Modifier.padding(ProductTokens.Spacing.Section),
                 style = MaterialTheme.typography.bodyMedium,
             )

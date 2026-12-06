@@ -461,7 +461,7 @@ internal class RemoteKeyboardVoice(
         info?.packageName.isNullOrEmpty() || InputFieldFilter.isPasswordField(info) ->
             "Голос недоступен для этого поля"
         !hasMicrophonePermission() ->
-            "Разрешите микрофон в настройках Говоруна"
+            "Разрешите микрофон в настройках Vector Voice"
         else -> null
     }
 }

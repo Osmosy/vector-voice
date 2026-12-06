@@ -295,7 +295,7 @@ internal class KeyboardDictationSession(
         target?.packageName.isNullOrEmpty() || InputFieldFilter.isPasswordField(target) ->
             "Голос недоступен для этого поля"
         context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ->
-            "Разрешите микрофон в настройках Говоруна"
+            "Разрешите микрофон в настройках Vector Voice"
         else -> null
     }
 

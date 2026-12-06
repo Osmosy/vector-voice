@@ -249,7 +249,7 @@ class SetupActivity : ComponentActivity() {
                     })
                 divider()
                 SettingsSwitchRow(title = "Сворачивать при бездействии",
-                    summary = "Через 4 секунды вместо плавающей панели останется птичка.",
+                    summary = "Через 4 секунды вместо плавающей панели останется кнопка Vector.",
                     checked = values.autoCollapseFloating, onCheckedChange = { save { putBoolean(FLOATING_AUTO_COLLAPSE, it) } })
             }
             divider()
@@ -382,7 +382,7 @@ class SetupActivity : ComponentActivity() {
             }
             group("Голосовая панель") {
                 toggle("Жесты панели", values.panelGestures,
-                    "Сверните клавиатуру свайпом вниз. Чтобы убрать последнюю вставку, проведите от птички к центру.") { enabled ->
+                    "Сверните клавиатуру свайпом вниз. Чтобы убрать последнюю вставку, проведите от кнопки Vector к центру.") { enabled ->
                     save { putBoolean(KEYBOARD_PANEL_SWIPE, enabled).putBoolean(DELETE_DICTATION_GESTURE, enabled) }
                     KeyboardService.instance?.refreshKeyboardSettings()
                 }
@@ -426,7 +426,7 @@ class SetupActivity : ComponentActivity() {
                 divider()
                 SettingsSwitchRow(
                     title = "Запоминать исправления и продолжения",
-                    summary = "Выученные слова и продолжения зашифрованы и хранятся только на этом телефоне. Серверы Говоруна их не получают.",
+                    summary = "Выученные слова и продолжения зашифрованы и хранятся только на этом телефоне. Серверы Vector Voice их не получают.",
                     checked = values.learning,
                     onCheckedChange = { save { putBoolean("learn_words", it) } },
                 )

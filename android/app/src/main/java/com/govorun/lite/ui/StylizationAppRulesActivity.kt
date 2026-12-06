@@ -41,7 +41,7 @@ class StylizationAppRulesActivity : ComponentActivity() {
     private fun Rules(connection: String?, visit: Int) {
         var apps by remember { mutableStateOf<List<AppRuleItem>?>(null) }
         var rules by remember(visit) { mutableStateOf(manualRules(this)) }
-        val serverName = if (connection == null) "Говорун" else StylizationServerPreferences.activeConnectionTitle(this) ?: "Свой сервер"
+        val serverName = if (connection == null) "Vector Voice" else StylizationServerPreferences.activeConnectionTitle(this) ?: "Свой сервер"
         val choices = remember(visit) {
             buildMap {
                 put("off", "Без улучшения")

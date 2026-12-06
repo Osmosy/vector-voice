@@ -41,13 +41,13 @@ class AppFilterActivity : ComponentActivity() {
             Prefs.setAppFilterMode(this, value)
         }
         val include = mode == Prefs.APP_FILTER_WHITELIST
-        AppFilterScreen("Где показывать птичку", if (include) "Показывать в приложениях" else "Скрывать в приложениях",
+        AppFilterScreen("Где показывать кнопку Vector", if (include) "Показывать в приложениях" else "Скрывать в приложениях",
             apps, selected.associateWith { null }, ::finish, { select(it, true) }, { select(it, false) }) {
-            SettingsSection("Показывать птичку") {
+            SettingsSection("Показывать кнопку Vector") {
                 SettingsRadioRow(title = "Кроме выбранных приложений", selected = !include, onClick = { changeMode(Prefs.APP_FILTER_BLACKLIST) })
                 ProductDivider()
                 SettingsRadioRow(title = "Только в выбранных приложениях", selected = include,
-                    summary = if (include && selected.isEmpty()) "Пока список пуст, птичка видна во всех приложениях." else null,
+                    summary = if (include && selected.isEmpty()) "Пока список пуст, кнопка Vector видна во всех приложениях." else null,
                     onClick = { changeMode(Prefs.APP_FILTER_WHITELIST) })
             }
         }

@@ -112,7 +112,7 @@ private data class ApprovedApp(
     val packageName: String,
     val icon: Drawable?,
     val recognition: Boolean = true,
-    /** Говорун Эхо: the one app that may record by the volume key on the lock screen. */
+    /** Vector Voice: the one app that may record by the volume key on the lock screen. */
     val echo: Boolean = false,
     val volumeKey: Boolean = false,
     /** The person once pressed a smart function in the app, so its own tasks (итоги of a new note) go by themselves. */
@@ -143,17 +143,17 @@ private fun AuthorizedAppsScreen(
                 SettingsSection("Для разработчиков") {
                     SettingsInfoRow(
                         title = "Recognition API v1",
-                        summary = "Подтверждённое вами приложение может передать Говоруну свою запись и получить только результат её локального распознавания. API не получает текст вашей обычной диктовки.",
+                        summary = "Подтверждённое вами приложение может передать Vector Voice свою запись и получить только результат её локального распознавания. API не получает текст вашей обычной диктовки.",
                     )
                     ProductDivider()
                     SettingsInfoRow(
                         title = "Только локальное распознавание",
-                        summary = "Приложения получают только распознавание на устройстве: без аккаунта, подписки и онлайн-стилизации. Собственная запись Говоруна всегда имеет приоритет.",
+                        summary = "Приложения получают только распознавание на устройстве: без аккаунта, подписки и онлайн-стилизации. Собственная запись Vector Voice всегда имеет приоритет.",
                     )
                 }
             }
             item {
-                SettingsSection("Доступ к движку Говоруна") {
+                SettingsSection("Доступ к движку Vector Voice") {
                     if (apps.isEmpty()) {
                         SettingsInfoRow(
                             title = "Доступ пока никому не предоставлен",
@@ -175,7 +175,7 @@ private fun AuthorizedAppsScreen(
                                 if (keyUnavailable) VolumeKeyRecoveryRow(serviceEnabled, onOpenAccessibility)
                                 SettingsSwitchRow(
                                     title = "Умные функции сами",
-                                    summary = "Итоги новых заметок через аккаунт Говоруна. Включается после первого нажатия «Итоги» или «Улучшить» в Эхе",
+                                    summary = "Итоги новых заметок через аккаунт Vector Voice. Включается после первого нажатия «Итоги» или «Улучшить» в Эхе",
                                     checked = app.smart,
                                     onCheckedChange = { onSmart(app.packageName, it) },
                                 )
@@ -188,7 +188,7 @@ private fun AuthorizedAppsScreen(
                 SettingsSection("Безопасность") {
                     SettingsInfoRow(
                         title = "Вы подтверждаете каждое приложение",
-                        summary = "Говорун связывает разрешение с пакетом и подписью приложения. Доступ можно отозвать здесь в любой момент.",
+                        summary = "Vector Voice связывает разрешение с пакетом и подписью приложения. Доступ можно отозвать здесь в любой момент.",
                     )
                 }
             }

@@ -7,7 +7,7 @@ import com.govorun.lite.stylization.titleRes
 import org.json.JSONObject
 
 /**
- * «Улучшить через Говорун» for Echo: a note's text through Govorun's own text improvement, the same path, limits, consent, «Офлайн»
+ * «Улучшить через Vector Voice» for Echo: a note's text through Govorun's own text improvement, the same path, limits, consent, «Офлайн»
  * and length rule as a dictation, with the style the person set for Echo in «Стили для приложений». The answer is the improved
  * text, or why there is none, in words Echo can act on.
  */

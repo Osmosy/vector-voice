@@ -21,7 +21,7 @@ internal interface RecognitionProviderSession {
     fun preempt() {
         cancelWithError(
             RecognitionApi.ERROR_PREEMPTED,
-            "Говорун начал собственную запись",
+            "Vector Voice начал собственную запись",
         )
     }
 }

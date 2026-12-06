@@ -68,7 +68,7 @@ internal fun DictationSurfaceStep(
     val title = when (page) {
         SurfacePage.CHOICE -> stringResource(R.string.onb_surface_title)
         SurfacePage.SETUP -> if (state.surface == DictationSurface.BIRD) "Плавающая кнопка" else DictationSurface.KEYBOARD.title
-        SurfacePage.IMPROVEMENT -> if (state.surface == DictationSurface.KEYBOARD) "Клавиатура готова" else "Птичка готова"
+        SurfacePage.IMPROVEMENT -> if (state.surface == DictationSurface.KEYBOARD) "Клавиатура готова" else "Кнопка Vector готова"
     }
     val keyboardReady = page == SurfacePage.SETUP && state.surface == DictationSurface.KEYBOARD && nextSetup == null
     OnboardingHero(title, if (keyboardReady) stringResource(R.string.onb_surface_keyboard_hold_hint) else null)
@@ -78,8 +78,8 @@ internal fun DictationSurfaceStep(
             if (state.surface == DictationSurface.KEYBOARD) PhosphorIcons.Regular.Keyboard else ImageVector.vectorResource(R.drawable.ic_bird_24),
             when {
                 needsBirdKeyboard && state.keyboardSelected && state.unfinishedSurfaceSetup ->
-                    "По-прежнему выбрана клавиатура Говоруна"
-                needsBirdKeyboard && state.keyboardSelected -> "Сейчас выбрана клавиатура Говоруна"
+                    "По-прежнему выбрана клавиатура Vector Voice"
+                needsBirdKeyboard && state.keyboardSelected -> "Сейчас выбрана клавиатура Vector Voice"
                 needsBirdKeyboard -> "Выбор клавиатуры"
                 else -> nextSetup?.title ?: "Способ ввода подключён"
             },
@@ -92,7 +92,7 @@ internal fun DictationSurfaceStep(
                 Text("Шаг пока не завершён. Можно повторить или вернуться к выбору.", style = MaterialTheme.typography.bodyMedium)
         }
         SurfacePage.IMPROVEMENT -> SettingsMessageCard(PhosphorIcons.Regular.Sparkle, "Попробуйте улучшение текста") {
-            Text("Говорун уберёт повторы и оговорки и оформит диктовку как связный текст.",
+            Text("Vector Voice уберёт повторы и оговорки и оформит диктовку как связный текст.",
                 style = MaterialTheme.typography.bodyMedium)
             onTryImprovement?.let { action ->
                 FilledTonalButton(onClick = action) { Text(improvementAction) }

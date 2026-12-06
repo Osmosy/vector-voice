@@ -43,7 +43,7 @@ internal fun KeyboardSoundSettings(
     SettingsCells(3, title = "Вибрация") { index ->
         when (index) {
             0 -> SettingsSwitchRow(
-                title = "Вибрация птички",
+                title = "Вибрация кнопки Vector",
                 summary = "Подтверждает начало записи при нажатии или удержании.",
                 checked = dictationVibration,
                 onCheckedChange = { value -> save { putBoolean(KEY_DICTATION_VIBRATION, value) } },

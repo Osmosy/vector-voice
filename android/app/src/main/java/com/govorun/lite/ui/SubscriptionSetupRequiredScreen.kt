@@ -23,7 +23,7 @@ internal fun SubscriptionSetupRequiredScreen(
     onCompleteSetup: () -> Unit,
 ) {
     SubscriptionEntryStepScreen(
-        title = "Сначала завершите настройку Говоруна",
+        title = "Сначала завершите настройку Vector Voice",
         body = "Проверьте микрофон и выбранный способ диктовки.",
         actionTitle = "Завершить настройку", onBack = onBack, onAction = onCompleteSetup,
     )

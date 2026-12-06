@@ -131,7 +131,7 @@ internal fun HomeDrawerLayout(
 @Composable
 private fun DrawerHeader() {
     Text(
-        "Говорун", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal,
+        "Vector Voice", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(start = 24.dp, end = 20.dp, top = 16.dp, bottom = 16.dp).semantics { heading() },
     )

@@ -102,7 +102,7 @@ internal fun HomeScreen(
         val productsNotice = if (state.newProducts) "Есть новый продукт" else null
         HomeDrawerLayout(state.account, network, onEvent, openNetworkRequest, productsNotice) { openDrawer ->
             ProductScaffold(
-                title = "Говорун",
+                title = "Vector Voice",
                 navigationBadge = productsNotice,
                 navigationAction = ProductTopAction(
                     PhosphorIcons.Regular.List,
@@ -238,12 +238,12 @@ private fun ReadyStatusCard(keyboard: Boolean, hasSelectedSurface: Boolean) {
             )
             Spacer(Modifier.width(ProductTokens.Spacing.Xl))
             Text(
-                if (keyboard) "Клавиатура готова" else if (hasSelectedSurface) "Птичка готова" else "Всё готово",
+                if (keyboard) "Клавиатура готова" else if (hasSelectedSurface) "Кнопка Vector готова" else "Всё готово",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
             Text(
-                "Говорун работает",
+                "Vector Voice работает",
                 style = MaterialTheme.typography.labelSmall,
                 color = successColor,
             )
@@ -302,7 +302,7 @@ private fun SetupCard(
                     if (issues.size > 1) CompactDivider()
                     val info = issueContent(issue)
                     if (issues.size == 1 && issue == SetupIssue.ACCESSIBILITY) {
-                        com.product.ui.SettingsLinkRow(PhosphorIcons.Regular.Warning, "Птичка отключена",
+                        com.product.ui.SettingsLinkRow(PhosphorIcons.Regular.Warning, "Кнопка Vector отключена",
                             value = "Настроить", onClick = { onIssue(issue) })
                     } else {
                         com.product.ui.SettingsLinkRow(info.icon, info.title, summary = info.body, onClick = { onIssue(issue) })
@@ -366,43 +366,43 @@ private fun issueContent(issue: SetupIssue): IssueContent = when (issue) {
         HomeEvent.RequestMicrophone,
     )
     SetupIssue.CHOOSE_SURFACE -> IssueContent(PhosphorIcons.Regular.Microphone, "Как будете диктовать?",
-        "Выбрать клавиатуру Говоруна или птичку", HomeEvent.OpenDictationSurface)
-    SetupIssue.ENABLE_KEYBOARD -> IssueContent(PhosphorIcons.Regular.Keyboard, "Включить клавиатуру Говоруна",
+        "Выбрать клавиатуру Vector Voice или кнопку Vector", HomeEvent.OpenDictationSurface)
+    SetupIssue.ENABLE_KEYBOARD -> IssueContent(PhosphorIcons.Regular.Keyboard, "Включить клавиатуру Vector Voice",
         "Открыть список клавиатур Android", HomeEvent.EnableKeyboard)
     SetupIssue.KEYBOARD -> IssueContent(
         PhosphorIcons.Regular.Keyboard,
-        "Выбрать клавиатуру Говоруна",
+        "Выбрать клавиатуру Vector Voice",
         "Сейчас выбрана другая клавиатура",
         HomeEvent.PickKeyboard,
     )
     SetupIssue.OTHER_KEYBOARD -> IssueContent(
         PhosphorIcons.Regular.Keyboard,
-        "Выбрать клавиатуру для птички",
-        "Птичка работает с другой клавиатурой",
+        "Выбрать клавиатуру для кнопки Vector",
+        "Кнопка Vector работает с другой клавиатурой",
         HomeEvent.OpenDictationSurface,
     )
     SetupIssue.ACCESSIBILITY -> IssueContent(
         PhosphorIcons.Regular.CheckCircle,
         "Плавающая кнопка отключена",
-        "Чтобы снова диктовать с другой клавиатурой, включите «Говорун — голосовой ввод» в спецвозможностях Android.",
+        "Чтобы снова диктовать с другой клавиатурой, включите «Vector Voice — голосовой ввод» в спецвозможностях Android.",
         HomeEvent.OpenAccessibility,
     )
     SetupIssue.ACCESSIBILITY_RESTART -> IssueContent(
         PhosphorIcons.Regular.Warning,
-        "Переподключите птичку",
-        "В Android выключите и снова включите «Говорун — голосовой ввод»",
+        "Переподключите кнопку Vector",
+        "В Android выключите и снова включите «Vector Voice — голосовой ввод»",
         HomeEvent.OpenAccessibility,
     )
     SetupIssue.AUTOSTART -> IssueContent(
         PhosphorIcons.Regular.Clock,
         "Разрешите автозапуск",
-        "Чтобы оболочка не выгружала птичку",
+        "Чтобы оболочка не выгружала кнопку Vector",
         HomeEvent.OpenAutostart,
     )
     SetupIssue.ACCESSIBILITY_SHORTCUT -> IssueContent(
         PhosphorIcons.Regular.Warning,
         "Отключите системную кнопку",
-        "Она может случайно выключить Говоруна",
+        "Она может случайно выключить Vector Voice",
         HomeEvent.OpenAccessibility,
     )
     SetupIssue.BATTERY -> IssueContent(

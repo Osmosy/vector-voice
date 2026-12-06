@@ -151,7 +151,7 @@ fun OnboardingScreen(
         secondaryAction = when {
             surfaceStep && page == SurfacePage.SETUP && state.keyboardSelected &&
                 (next == SurfaceSetup.ENABLE_OTHER || next == SurfaceSetup.PICK_OTHER) -> ({
-                TextButton(onClick = { onSurface(DictationSurface.KEYBOARD) }) { Text("Вернуться к клавиатуре Говоруна") }
+                TextButton(onClick = { onSurface(DictationSurface.KEYBOARD) }) { Text("Вернуться к клавиатуре Vector Voice") }
             })
             else -> null
         },
@@ -161,7 +161,7 @@ fun OnboardingScreen(
             OnboardingStep.TRY_IT -> if (permissionPage) OnboardingPage {
                 OnboardingHero("Доступ к микрофону", if (state.micGranted) "Доступ разрешён. Можно диктовать."
                     else if (state.micDenied) "В настройках приложения откройте «Разрешения» и разрешите доступ к микрофону."
-                    else "Разрешите Говоруну использовать микрофон для диктовки.")
+                    else "Разрешите Vector Voice использовать микрофон для диктовки.")
             } else TryStep(state, onTry, onAppSettings)
             OnboardingStep.DICTATION_SURFACE -> DictationSurfaceStep(page, state, onSurface, improvementAction, onTryImprovement)
             OnboardingStep.ACCESSIBILITY -> AccessibilityStep(state, onAccessibility)
@@ -247,7 +247,7 @@ private fun TryStep(
         !state.micGranted && state.micDenied -> "Разрешите микрофон в настройках Android."
         state.micGranted && !state.modelReady -> stringResource(R.string.onb_try_preparing)
         state.transcript.isNotBlank() -> null
-        else -> "Нажмите на птичку и скажите фразу."
+        else -> "Нажмите на кнопку Vector и скажите фразу."
     }
     val colors = MaterialTheme.colorScheme
     OnboardingHero(stringResource(R.string.onb_try_title), null)
@@ -292,11 +292,11 @@ private fun AccessibilityStep(
     FeedCard {
         Column {
             if (state.accessibilityReady) {
-                OnboardingChecklistRow(PhosphorIcons.Regular.CheckCircle, "Говорун включён", successColor())
+                OnboardingChecklistRow(PhosphorIcons.Regular.CheckCircle, "Vector Voice включён", successColor())
             } else {
                 SettingsLinkRow(
                     PhosphorIcons.Regular.PersonArmsSpread,
-                    "Включите Говоруна",
+                    "Включите Vector Voice",
                     "Чтобы вставлять текст в активное поле",
                     onClick = onAccessibility,
                 )

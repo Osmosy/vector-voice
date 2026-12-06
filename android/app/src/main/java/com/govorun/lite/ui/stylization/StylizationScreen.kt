@@ -217,14 +217,14 @@ internal fun StylizationScreen(
                 SettingsSection("После диктовки") {
                     com.product.ui.SettingsSwitchRow(title = "Улучшать автоматически",
                         summary = if (state.selfHosted) "После диктовки свой сервер обработает текст по выбранному промпту."
-                        else "После диктовки Говорун применит стиль по умолчанию к тексту от " +
+                        else "После диктовки Vector Voice применит стиль по умолчанию к тексту от " +
                             "${com.govorun.lite.shared.SharedDictationRules.minimumCharacters} до " +
                             "${android.icu.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("ru")).format(com.govorun.lite.shared.SharedDictationRules.maximumCharacters)} знаков.",
                         checked = state.enabled,
                         onCheckedChange = onToggle)
                     if (state.enabled) {
                         ProductDivider()
-                        com.product.ui.SettingsSwitchRow(title = "При удержании птички не применять улучшение текста",
+                        com.product.ui.SettingsSwitchRow(title = "При удержании кнопки Vector не применять улучшение текста",
                             checked = state.holdPlain, onCheckedChange = onHoldPlain)
                     }
                     if (state.enabled || state.reviewAppRules) {

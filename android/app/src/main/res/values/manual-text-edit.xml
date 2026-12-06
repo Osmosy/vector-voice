@@ -9,7 +9,7 @@
     <string name="manual_edit_dictation_style">Текущий стиль диктовки</string>
     <string name="manual_edit_result">Результат</string>
     <string name="manual_edit_processing">Обрабатываю…</string>
-    <string name="manual_edit_send_official">Для правки выбранный текст будет отправлен в сервис «Говоруна».</string>
+    <string name="manual_edit_send_official">Для правки выбранный текст будет отправлен в сервис «Vector Voice».</string>
     <string name="manual_edit_send_own">Для правки выбранный текст будет отправлен на ваш сервер.</string>
     <string name="manual_edit_copy_return">Скопировать</string>
     <string name="manual_edit_copy">Скопировать результат</string>
@@ -18,7 +18,7 @@
     <string name="manual_edit_close">Закрыть</string>
     <string name="manual_edit_undo">Отменить правку</string>
     <string name="manual_edit_redo">Повторить правку</string>
-    <string name="manual_edit_unavailable">Подключите правку текста в настройках «Говоруна».</string>
+    <string name="manual_edit_unavailable">Подключите правку текста в настройках «Vector Voice».</string>
     <string name="manual_edit_settings">Стиль и оформление</string>
     <string name="manual_edit_too_long">Для правки выберите фрагмент до %1$d символов.</string>
     <string name="manual_edit_short_result">Текст уже подходит для выбранного стиля.</string>

@@ -106,7 +106,7 @@ fun SettingsScreen(
         if (page == null || openNetwork || initialPage == page) onEvent(SettingsEvent.Back) else selectedPage = null
     }
     BackHandler(enabled = page != null, onBack = back)
-    ProductSettingsScaffold(title = page?.title ?: "Настройки Говоруна", onBack = back) { insets ->
+    ProductSettingsScaffold(title = page?.title ?: "Настройки Vector Voice", onBack = back) { insets ->
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(insets),
