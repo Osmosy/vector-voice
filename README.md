@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform: Android 12+](https://img.shields.io/badge/Android-12%2B%20arm64-3ddc84.svg)](#требования)
 [![Offline: 100%25](https://img.shields.io/badge/Offline-100%25-success.svg)](#что-вырезано-и-почему)
-[![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-blueviolet.svg)](../../releases/latest)
+[![Version: 0.1.5](https://img.shields.io/badge/Version-0.1.5-blueviolet.svg)](https://github.com/Osmosy/vector-voice/releases/latest)
 
 **Голосовой ввод на русском для Android: распознавание на устройстве, без облака, аккаунта и подписки.**
 
@@ -52,7 +52,7 @@ desktop/ macos/ windows/  деревья апстрима; в этой сбор�
 
 ## Скачать и установить
 
-APK и `SHA256SUMS` — в [Releases](../../releases), текущая версия 0.1.5:
+APK и `SHA256SUMS` — в [Releases](https://github.com/Osmosy/vector-voice/releases), текущая версия 0.1.5:
 
 ```bash
 sha256sum -c SHA256SUMS                       # f25f987f…d102f5  vector-voice-0.1.5.apk
