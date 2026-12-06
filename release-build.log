@@ -92,7 +92,7 @@ See https://kotl.in/gradle/agp-built-in-kotlin for more details.
 
 
 > Task :app:buildSharedBusinessAndroid
-PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android/app/build/generated/shared-business/android/arm64-v8a/libgovorun_jvm_bridge.so
+PASS shared JNI Android arm64: 5.91s; /home/lenovo/projects/vector-voice/android/app/build/generated/shared-business/android/arm64-v8a/libgovorun_jvm_bridge.so
 
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild
@@ -133,6 +133,7 @@ PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android
 > Task :product-ui:processReleaseNavigationResources UP-TO-DATE
 > Task :product-ui:parseReleaseLocalResources UP-TO-DATE
 > Task :product-ui:generateReleaseRFile UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs
 > Task :product-ui:compileReleaseKotlin UP-TO-DATE
 > Task :product-ui:javaPreCompileRelease UP-TO-DATE
 > Task :product-ui:compileReleaseJavaWithJavac NO-SOURCE
@@ -153,7 +154,7 @@ PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android
 > Task :swipe-executorch-binding:javaPreCompileRelease UP-TO-DATE
 > Task :swipe-executorch-binding:compileReleaseJavaWithJavac NO-SOURCE
 > Task :swipe-executorch-binding:bundleLibCompileToJarRelease UP-TO-DATE
-> Task :app:mergeReleaseNativeLibs
+> Task :app:stripReleaseDebugSymbols
 > Task :swipe-core-android:compileReleaseKotlin UP-TO-DATE
 > Task :swipe-core-android:javaPreCompileRelease UP-TO-DATE
 > Task :swipe-core-android:compileReleaseJavaWithJavac NO-SOURCE
@@ -168,7 +169,6 @@ PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android
 > Task :swipe-core-android:mergeReleaseGeneratedProguardFiles UP-TO-DATE
 > Task :swipe-core-android:exportReleaseConsumerProguardFiles UP-TO-DATE
 > Task :swipe-executorch-binding:mergeReleaseGeneratedProguardFiles UP-TO-DATE
-> Task :app:stripReleaseDebugSymbols
 > Task :swipe-executorch-binding:exportReleaseConsumerProguardFiles UP-TO-DATE
 > Task :app:buildKotlinToolingMetadata UP-TO-DATE
 > Task :app:checkReleaseDuplicateClasses UP-TO-DATE
@@ -176,10 +176,10 @@ PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android
 > Task :app:compileReleaseAidl UP-TO-DATE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateReleaseBuildConfig
-> Task :app:generateReleaseResources
-> Task :app:packageReleaseResources
-> Task :app:processReleaseNavigationResources
-> Task :app:parseReleaseLocalResources
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:processReleaseNavigationResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
 > Task :app:generateReleaseRFile UP-TO-DATE
 > Task :embedded-keyboard:bundleLibCompileToJarRelease UP-TO-DATE
 > Task :app:mergeReleaseNativeDebugMetadata
@@ -194,9 +194,9 @@ PASS shared JNI Android arm64: 6.76s; /home/lenovo/projects/vector-voice/android
 > Task :swipe-core-android:writeReleaseAarMetadata UP-TO-DATE
 > Task :swipe-executorch-binding:writeReleaseAarMetadata UP-TO-DATE
 > Task :app:checkReleaseAarMetadata UP-TO-DATE
-> Task :app:mapReleaseSourceSetPaths
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
 > Task :app:compileReleaseNavigationResources UP-TO-DATE
-> Task :app:mergeReleaseResources
+> Task :app:mergeReleaseResources UP-TO-DATE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease UP-TO-DATE
 > Task :embedded-keyboard:extractDeepLinksRelease UP-TO-DATE
@@ -311,8 +311,8 @@ w: file:///home/lenovo/projects/vector-voice/android/app/src/main/java/com/govor
 
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:mergeReleaseGeneratedProguardFiles UP-TO-DATE
-> Task :app:processReleaseJavaRes
-> Task :app:mergeReleaseJavaResource
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:mergeReleaseJavaResource UP-TO-DATE
 > Task :app:expandReleaseArtProfileWildcards
 > Task :app:produceReleaseComposeMapping
 > Task :app:reportReleaseComposeMappingErrors
@@ -337,7 +337,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 47s
-202 actionable tasks: 36 executed, 166 up-to-date
+BUILD SUCCESSFUL in 1m 40s
+202 actionable tasks: 28 executed, 174 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
 EXIT=0

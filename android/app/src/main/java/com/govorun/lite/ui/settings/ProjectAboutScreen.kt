@@ -70,31 +70,6 @@ internal fun ProjectAboutScreen(
                 )
 
             }
-            SettingsSection("Автор и благодарности") {
-                SettingsInfoRow(
-                    PhosphorIcons.Regular.User,
-                    stringResource(R.string.about_author_title),
-                    stringResource(R.string.about_author_body),
-                )
-                ProductDivider()
-                SettingsInfoRow(
-                    PhosphorIcons.Regular.Heart,
-                    stringResource(R.string.about_thanks_title),
-                    stringResource(R.string.about_thanks_body),
-                )
-                ProductDivider()
-                SettingsInfoRow(
-                    PhosphorIcons.Regular.Code,
-                    "Открытые проекты",
-                    "GigaAM v4, Silero VAD и sherpa-onnx, а также AOSP LatinIME и FUTO Swipe.",
-                )
-                ProductDivider()
-                SettingsInfoRow(
-                    PhosphorIcons.Regular.Heart,
-                    "Сообщество",
-                    "Спасибо участникам 4PDA и Хабра за обратную связь и помощь в тестировании.",
-                )
-            }
         }
     }
 }
