@@ -96,6 +96,11 @@ android {
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
+                // Yandex/Chinese OEM installers reject v2-only APKs ("нет сертификата
+                // разработчика"), поэтому включаем все три схемы явно.
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
         }
     }
