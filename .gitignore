@@ -19,3 +19,7 @@ local.properties
 *.iml
 .gradle/
 build/
+
+# журналы сборки
+*.log
+release-build.log
