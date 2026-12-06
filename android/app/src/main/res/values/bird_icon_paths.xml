@@ -1,0 +1,6 @@
+<resources>
+    <!-- Vector Voice: голосовая волна (5 штрихов разной высоты), монохром, tint по состоянию. -->
+    <string name="bird_body_path" translatable="false">M4,10 L4,14 M8,7 L8,17 M12,4 L12,20 M16,8 L16,16 M20,11 L20,13</string>
+    <string name="bird_wing_path" translatable="false">M0,0</string>
+    <string name="bird_eye_path" translatable="false">M0,0</string>
+</resources>

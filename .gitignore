@@ -1,0 +1,21 @@
+# артефакты разбора и сборки
+refs/
+dist/
+*.apk
+*.keystore
+keystore.properties
+build.log
+
+# модель (~248 МБ) — вне git
+android/app/src/main/assets/models/
+
+# скачанные AAR и локальная конфигурация SDK
+android/app/libs/
+android/local.properties
+local.properties
+
+# локальное
+.idea/
+*.iml
+.gradle/
+build/
