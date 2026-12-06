@@ -23,3 +23,11 @@ build/
 # журналы сборки
 *.log
 release-build.log
+
+# артефакты десктопной сборки
+target/
+desktop/node_modules/
+desktop/dist/
+desktop/public/generated/
+desktop/release/
+win-build.log
